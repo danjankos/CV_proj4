@@ -1,0 +1,161 @@
+diff --git a/croco/models/curope/build/lib.linux-x86_64-cpython-311/curope.cpython-311-x86_64-linux-gnu.so b/croco/models/curope/build/lib.linux-x86_64-cpython-311/curope.cpython-311-x86_64-linux-gnu.so
+old mode 100644
+new mode 100755
+index 36f93d3..e8fe1d4
+Binary files a/croco/models/curope/build/lib.linux-x86_64-cpython-311/curope.cpython-311-x86_64-linux-gnu.so and b/croco/models/curope/build/lib.linux-x86_64-cpython-311/curope.cpython-311-x86_64-linux-gnu.so differ
+diff --git a/croco/models/curope/build/temp.linux-x86_64-cpython-311/curope.o b/croco/models/curope/build/temp.linux-x86_64-cpython-311/curope.o
+index b619e52..67330d2 100644
+Binary files a/croco/models/curope/build/temp.linux-x86_64-cpython-311/curope.o and b/croco/models/curope/build/temp.linux-x86_64-cpython-311/curope.o differ
+diff --git a/croco/models/curope/build/temp.linux-x86_64-cpython-311/kernels.o b/croco/models/curope/build/temp.linux-x86_64-cpython-311/kernels.o
+index 2f0c5ef..d601985 100644
+Binary files a/croco/models/curope/build/temp.linux-x86_64-cpython-311/kernels.o and b/croco/models/curope/build/temp.linux-x86_64-cpython-311/kernels.o differ
+diff --git a/croco/models/curope/curope.cpython-311-x86_64-linux-gnu.so b/croco/models/curope/curope.cpython-311-x86_64-linux-gnu.so
+old mode 100644
+new mode 100755
+index 36f93d3..e8fe1d4
+Binary files a/croco/models/curope/curope.cpython-311-x86_64-linux-gnu.so and b/croco/models/curope/curope.cpython-311-x86_64-linux-gnu.so differ
+diff --git a/gaussian_splatting/__pycache__/__init__.cpython-311.pyc b/gaussian_splatting/__pycache__/__init__.cpython-311.pyc
+index 509a921..20c1ad4 100644
+Binary files a/gaussian_splatting/__pycache__/__init__.cpython-311.pyc and b/gaussian_splatting/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/gaussian_splatting/gaussian_renderer/__pycache__/__init__.cpython-311.pyc b/gaussian_splatting/gaussian_renderer/__pycache__/__init__.cpython-311.pyc
+index 709dd0d..3553385 100644
+Binary files a/gaussian_splatting/gaussian_renderer/__pycache__/__init__.cpython-311.pyc and b/gaussian_splatting/gaussian_renderer/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/gaussian_splatting/scene/__pycache__/gaussian_model.cpython-311.pyc b/gaussian_splatting/scene/__pycache__/gaussian_model.cpython-311.pyc
+index 9914f0d..4d80dae 100644
+Binary files a/gaussian_splatting/scene/__pycache__/gaussian_model.cpython-311.pyc and b/gaussian_splatting/scene/__pycache__/gaussian_model.cpython-311.pyc differ
+diff --git a/gaussian_splatting/utils/__pycache__/general_utils.cpython-311.pyc b/gaussian_splatting/utils/__pycache__/general_utils.cpython-311.pyc
+index 142f5a3..b50b50e 100644
+Binary files a/gaussian_splatting/utils/__pycache__/general_utils.cpython-311.pyc and b/gaussian_splatting/utils/__pycache__/general_utils.cpython-311.pyc differ
+diff --git a/gaussian_splatting/utils/__pycache__/graphics_utils.cpython-311.pyc b/gaussian_splatting/utils/__pycache__/graphics_utils.cpython-311.pyc
+index 5bac024..2da4d6e 100644
+Binary files a/gaussian_splatting/utils/__pycache__/graphics_utils.cpython-311.pyc and b/gaussian_splatting/utils/__pycache__/graphics_utils.cpython-311.pyc differ
+diff --git a/gaussian_splatting/utils/__pycache__/image_utils.cpython-311.pyc b/gaussian_splatting/utils/__pycache__/image_utils.cpython-311.pyc
+index 6cfe0b7..4d51575 100644
+Binary files a/gaussian_splatting/utils/__pycache__/image_utils.cpython-311.pyc and b/gaussian_splatting/utils/__pycache__/image_utils.cpython-311.pyc differ
+diff --git a/gaussian_splatting/utils/__pycache__/loss_utils.cpython-311.pyc b/gaussian_splatting/utils/__pycache__/loss_utils.cpython-311.pyc
+index 1cc8be8..53a434d 100644
+Binary files a/gaussian_splatting/utils/__pycache__/loss_utils.cpython-311.pyc and b/gaussian_splatting/utils/__pycache__/loss_utils.cpython-311.pyc differ
+diff --git a/gaussian_splatting/utils/__pycache__/sh_utils.cpython-311.pyc b/gaussian_splatting/utils/__pycache__/sh_utils.cpython-311.pyc
+index 8c0818a..f8aaf59 100644
+Binary files a/gaussian_splatting/utils/__pycache__/sh_utils.cpython-311.pyc and b/gaussian_splatting/utils/__pycache__/sh_utils.cpython-311.pyc differ
+diff --git a/gaussian_splatting/utils/__pycache__/system_utils.cpython-311.pyc b/gaussian_splatting/utils/__pycache__/system_utils.cpython-311.pyc
+index df28758..251962a 100644
+Binary files a/gaussian_splatting/utils/__pycache__/system_utils.cpython-311.pyc and b/gaussian_splatting/utils/__pycache__/system_utils.cpython-311.pyc differ
+diff --git a/gui/__pycache__/gui_utils.cpython-311.pyc b/gui/__pycache__/gui_utils.cpython-311.pyc
+index 70e4179..aecd4bf 100644
+Binary files a/gui/__pycache__/gui_utils.cpython-311.pyc and b/gui/__pycache__/gui_utils.cpython-311.pyc differ
+diff --git a/gui/__pycache__/slam_gui.cpython-311.pyc b/gui/__pycache__/slam_gui.cpython-311.pyc
+index 8d8dd10..bafaf30 100644
+Binary files a/gui/__pycache__/slam_gui.cpython-311.pyc and b/gui/__pycache__/slam_gui.cpython-311.pyc differ
+diff --git a/gui/gl_render/__pycache__/__init__.cpython-311.pyc b/gui/gl_render/__pycache__/__init__.cpython-311.pyc
+index 3a50a92..e5e9ff8 100644
+Binary files a/gui/gl_render/__pycache__/__init__.cpython-311.pyc and b/gui/gl_render/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/gui/gl_render/__pycache__/render_ogl.cpython-311.pyc b/gui/gl_render/__pycache__/render_ogl.cpython-311.pyc
+index 03ffe24..49de59a 100644
+Binary files a/gui/gl_render/__pycache__/render_ogl.cpython-311.pyc and b/gui/gl_render/__pycache__/render_ogl.cpython-311.pyc differ
+diff --git a/gui/gl_render/__pycache__/util.cpython-311.pyc b/gui/gl_render/__pycache__/util.cpython-311.pyc
+index 48dddf4..3ee7be0 100644
+Binary files a/gui/gl_render/__pycache__/util.cpython-311.pyc and b/gui/gl_render/__pycache__/util.cpython-311.pyc differ
+diff --git a/gui/gl_render/__pycache__/util_gau.cpython-311.pyc b/gui/gl_render/__pycache__/util_gau.cpython-311.pyc
+index 385038b..9abfff3 100644
+Binary files a/gui/gl_render/__pycache__/util_gau.cpython-311.pyc and b/gui/gl_render/__pycache__/util_gau.cpython-311.pyc differ
+diff --git a/mast3r/__pycache__/__init__.cpython-311.pyc b/mast3r/__pycache__/__init__.cpython-311.pyc
+index 3ab9ecd..2cfb36c 100644
+Binary files a/mast3r/__pycache__/__init__.cpython-311.pyc and b/mast3r/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/mast3r/__pycache__/catmlp_dpt_head.cpython-311.pyc b/mast3r/__pycache__/catmlp_dpt_head.cpython-311.pyc
+index 83adf5d..3b67788 100644
+Binary files a/mast3r/__pycache__/catmlp_dpt_head.cpython-311.pyc and b/mast3r/__pycache__/catmlp_dpt_head.cpython-311.pyc differ
+diff --git a/mast3r/__pycache__/fast_nn.cpython-311.pyc b/mast3r/__pycache__/fast_nn.cpython-311.pyc
+index e1905a6..37ff8db 100644
+Binary files a/mast3r/__pycache__/fast_nn.cpython-311.pyc and b/mast3r/__pycache__/fast_nn.cpython-311.pyc differ
+diff --git a/mast3r/__pycache__/model.cpython-311.pyc b/mast3r/__pycache__/model.cpython-311.pyc
+index 5aac881..0c230d1 100644
+Binary files a/mast3r/__pycache__/model.cpython-311.pyc and b/mast3r/__pycache__/model.cpython-311.pyc differ
+diff --git a/mast3r/utils/__pycache__/__init__.cpython-311.pyc b/mast3r/utils/__pycache__/__init__.cpython-311.pyc
+index b703b8e..35fd67d 100644
+Binary files a/mast3r/utils/__pycache__/__init__.cpython-311.pyc and b/mast3r/utils/__pycache__/__init__.cpython-311.pyc differ
+diff --git a/mast3r/utils/__pycache__/path_to_dust3r.cpython-311.pyc b/mast3r/utils/__pycache__/path_to_dust3r.cpython-311.pyc
+index c008b29..d4f74e2 100644
+Binary files a/mast3r/utils/__pycache__/path_to_dust3r.cpython-311.pyc and b/mast3r/utils/__pycache__/path_to_dust3r.cpython-311.pyc differ
+diff --git a/slam.py b/slam.py
+index b7be4f4..09aad8d 100644
+--- a/slam.py
++++ b/slam.py
+@@ -1,5 +1,6 @@
+ import os
+ import glob
++import json
+ import sys
+ import time
+ import numpy as np
+@@ -136,6 +137,16 @@ class SLAM:
+                 final=True,
+                 monocular=self.monocular,
+             )
++            # [CV Project 4 patch] dump estimated camera-to-world poses of every input frame
++            all_poses = {}
++            for idx, cam in self.frontend.cameras.items():
++                w2c = np.eye(4)
++                w2c[:3, :3] = cam.R.detach().cpu().numpy()
++                w2c[:3, 3] = cam.T.detach().cpu().numpy()
++                all_poses[int(idx)] = np.linalg.inv(w2c).tolist()
++            with open(os.path.join(self.save_dir, "trj_all_frames.json"), "w") as f:
++                json.dump({"kf_indices": [int(k) for k in kf_indices], "c2w": all_poses,
++                           "total_time_s": start.elapsed_time(end) * 0.001}, f)
+ 
+             rendering_result = eval_rendering(
+                 self.frontend.cameras,
+@@ -222,6 +233,8 @@ if __name__ == "__main__":
+     parser.add_argument("--color", type=float, default=None, help="color refinement")
+     parser.add_argument("--alpha", type=float, default=None, help="Loss parameter")
+     parser.add_argument("--pr", type=float, default=None, help="pixel_ratio")
++    parser.add_argument("--ns", type=int, default=None, help="mapping_itr_nosingle")  # [CV Project 4 patch] --ns/--sh are used below but never defined upstream
++    parser.add_argument("--sh", type=int, default=None, help="sh_degree")
+     parser.add_argument("--iter", type=int, default=None, help="iteration count of pose optimization")
+     parser.add_argument("--windowsize", type=int, default=None, help="window size of local BA")
+     parser.add_argument("--patch_size", type=int, default=None, help="patch size")
+@@ -290,7 +303,8 @@ if __name__ == "__main__":
+         wandb.define_metric("frame_idx")
+         wandb.define_metric("ate*", step_metric="frame_idx")
+         
+-    model_name = "naver/MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric"
++    # [CV Project 4 patch] allow a local copy of the weights (dd has no direct HF access)
++    model_name = os.environ.get("MAST3R_WEIGHTS", "naver/MASt3R_ViTLarge_BaseDecoder_512_catmlpdpt_metric")
+     mast3r_model = AsymmetricMASt3R.from_pretrained(model_name).to("cuda")
+     
+     slam = SLAM(config, save_dir=save_dir,mast3r_model=mast3r_model)
+diff --git a/submodules/simple-knn/build/lib.linux-x86_64-cpython-311/simple_knn/_C.cpython-311-x86_64-linux-gnu.so b/submodules/simple-knn/build/lib.linux-x86_64-cpython-311/simple_knn/_C.cpython-311-x86_64-linux-gnu.so
+old mode 100644
+new mode 100755
+index 07e82dd..b56adba
+Binary files a/submodules/simple-knn/build/lib.linux-x86_64-cpython-311/simple_knn/_C.cpython-311-x86_64-linux-gnu.so and b/submodules/simple-knn/build/lib.linux-x86_64-cpython-311/simple_knn/_C.cpython-311-x86_64-linux-gnu.so differ
+diff --git a/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/ext.o b/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/ext.o
+index 99b1098..7795c96 100644
+Binary files a/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/ext.o and b/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/ext.o differ
+diff --git a/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/simple_knn.o b/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/simple_knn.o
+index 73d3cfa..eaf3143 100644
+Binary files a/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/simple_knn.o and b/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/simple_knn.o differ
+diff --git a/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/spatial.o b/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/spatial.o
+index cfa9774..2eb7f82 100644
+Binary files a/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/spatial.o and b/submodules/simple-knn/build/temp.linux-x86_64-cpython-311/spatial.o differ
+diff --git a/utils/eval_utils.py b/utils/eval_utils.py
+index a8bfc5d..0af542f 100644
+--- a/utils/eval_utils.py
++++ b/utils/eval_utils.py
+@@ -30,9 +30,13 @@ def evaluate_evo(poses_gt, poses_est, plot_dir, label, monocular=False):
+     ## Plot
+     traj_ref = PosePath3D(poses_se3=poses_gt)
+     traj_est = PosePath3D(poses_se3=poses_est)
+-    traj_est_aligned = trajectory.align_trajectory(
+-        traj_est, traj_ref, correct_scale=monocular
+-    )
++    try:
++        traj_est_aligned = trajectory.align_trajectory(
++            traj_est, traj_ref, correct_scale=monocular
++        )
++    except Exception as e:  # [CV Project 4 patch] e.g. 2 keyframes -> degenerate Umeyama; do not kill the run
++        Log("ATE alignment failed:", str(e), tag="Eval")
++        return float("nan")
+     ## RMSE
+     pose_relation = metrics.PoseRelation.translation_part
+     data = (traj_ref, traj_est_aligned)

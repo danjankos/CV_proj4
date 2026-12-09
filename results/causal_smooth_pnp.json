@@ -1,0 +1,524 @@
+{
+  "protocol": "Causal tracking on frozen prior maps for 24 steps, followed by two equal sparse-only bidirectional Difix rounds. Final scoring uses only the saved camera pose, with zero post-map pose steps.",
+  "scene_results": {
+    "waymo_405841": {
+      "lightglue": {
+        "frames": 179,
+        "methods": {
+          "lightglue_pnp": 179
+        },
+        "motion_warm_starts": 0,
+        "config": {},
+        "arrival_metrics": {
+          "psnr": 22.35898839428438,
+          "ssim": 0.7926907905653202,
+          "lpips_vgg": 0.4380230482397133,
+          "lpips_alex": 0.5140532523227137,
+          "psnr_noTTO": 22.35898839428438,
+          "ssim_noTTO": 0.7926907905653202,
+          "lpips_vgg_noTTO": 0.4380230482397133,
+          "lpips_alex_noTTO": 0.5140532523227137
+        },
+        "final_metrics": {
+          "psnr": 25.11246070648705,
+          "ssim": 0.8391187707139127,
+          "lpips_vgg": 0.3389584443755656,
+          "lpips_alex": 0.32041908942121367,
+          "psnr_noTTO": 25.11246070648705,
+          "ssim_noTTO": 0.8391187707139127,
+          "lpips_vgg_noTTO": 0.3389584443755656,
+          "lpips_alex_noTTO": 0.32041908942121367
+        },
+        "keyframe_ate": 2.375586839525728,
+        "keyframe_step_rmse": 0.9330382436063336,
+        "score_file": "outputs/bench/causal_anchored_pose/waymo_405841/lightglue/scores_final.json",
+        "prefix": {
+          "36": {
+            "max_pose_element_diff": 0.00127515790999852,
+            "passed": false,
+            "worst_frame": 28,
+            "path": "outputs/bench/causal_anchored_pose/waymo_405841/lightglue/prefix_check_36.json"
+          }
+        }
+      },
+      "smooth_lightglue": {
+        "frames": 179,
+        "methods": {
+          "lightglue_pnp": 179
+        },
+        "motion_warm_starts": 0,
+        "config": {
+          "pnp_refinement": "smooth_radial",
+          "temporal_fallback": false,
+          "per_frame_pnp_seed": true,
+          "cudnn_deterministic": true,
+          "cudnn_tf32": false,
+          "matmul_tf32": false
+        },
+        "arrival_metrics": {
+          "psnr": 22.469893791156107,
+          "ssim": 0.7938311256509919,
+          "lpips_vgg": 0.43687680863135353,
+          "lpips_alex": 0.5126789856556407,
+          "psnr_noTTO": 22.469893791156107,
+          "ssim_noTTO": 0.7938311256509919,
+          "lpips_vgg_noTTO": 0.43687680863135353,
+          "lpips_alex_noTTO": 0.5126789856556407
+        },
+        "final_metrics": {
+          "psnr": 25.29870237851276,
+          "ssim": 0.8419711769626127,
+          "lpips_vgg": 0.3367867596322598,
+          "lpips_alex": 0.31754691440965876,
+          "psnr_noTTO": 25.29870237851276,
+          "ssim_noTTO": 0.8419711769626127,
+          "lpips_vgg_noTTO": 0.3367867596322598,
+          "lpips_alex_noTTO": 0.31754691440965876
+        },
+        "keyframe_ate": 2.331082687172668,
+        "keyframe_step_rmse": 0.8709291821302446,
+        "score_file": "outputs/bench/causal_anchored_pose/waymo_405841/smooth_lightglue/scores_final.json",
+        "prefix": {
+          "36": {
+            "max_pose_element_diff": 3.325406065429748e-06,
+            "passed": true,
+            "worst_frame": 23,
+            "path": "outputs/bench/causal_anchored_pose/waymo_405841/smooth_lightglue/prefix_check_36.json"
+          }
+        }
+      },
+      "smooth_temporal": {
+        "frames": 179,
+        "methods": {
+          "lightglue_pnp": 179
+        },
+        "motion_warm_starts": 0,
+        "config": {
+          "pnp_refinement": "smooth_radial",
+          "temporal_fallback": true,
+          "per_frame_pnp_seed": true,
+          "cudnn_deterministic": true,
+          "cudnn_tf32": false,
+          "matmul_tf32": false
+        },
+        "arrival_metrics": {
+          "psnr": 22.46889939121694,
+          "ssim": 0.7938693305633587,
+          "lpips_vgg": 0.4368826403964165,
+          "lpips_alex": 0.5128242283560044,
+          "psnr_noTTO": 22.46889939121694,
+          "ssim_noTTO": 0.7938693305633587,
+          "lpips_vgg_noTTO": 0.4368826403964165,
+          "lpips_alex_noTTO": 0.5128242283560044
+        },
+        "final_metrics": {
+          "psnr": 25.30210149754359,
+          "ssim": 0.8420096589200323,
+          "lpips_vgg": 0.33690469291623076,
+          "lpips_alex": 0.3179603347232222,
+          "psnr_noTTO": 25.30210149754359,
+          "ssim_noTTO": 0.8420096589200323,
+          "lpips_vgg_noTTO": 0.33690469291623076,
+          "lpips_alex_noTTO": 0.3179603347232222
+        },
+        "keyframe_ate": 2.331257492005399,
+        "keyframe_step_rmse": 0.870975706447187,
+        "score_file": "outputs/bench/causal_anchored_pose/waymo_405841/smooth_temporal/scores_final.json",
+        "prefix": {
+          "36": {
+            "max_pose_element_diff": 3.672436872742546e-06,
+            "passed": true,
+            "worst_frame": 23,
+            "path": "outputs/bench/causal_anchored_pose/waymo_405841/smooth_temporal/prefix_check_36.json"
+          },
+          "105": {
+            "max_pose_element_diff": 8.772936216861621e-06,
+            "passed": true,
+            "worst_frame": 74,
+            "path": "outputs/bench/causal_anchored_pose/waymo_405841/smooth_temporal/prefix_check_105.json"
+          }
+        }
+      }
+    },
+    "dl3dv_2": {
+      "lightglue": {
+        "frames": 290,
+        "methods": {
+          "lightglue_pnp": 277,
+          "velocity": 13
+        },
+        "motion_warm_starts": 0,
+        "config": {},
+        "arrival_metrics": {
+          "psnr": 11.96931450942467,
+          "ssim": 0.3347553767520806,
+          "lpips_vgg": 0.6388680441626187,
+          "lpips_alex": 0.7786407918765628,
+          "psnr_noTTO": 11.96931450942467,
+          "ssim_noTTO": 0.3347553767520806,
+          "lpips_vgg_noTTO": 0.6388680441626187,
+          "lpips_alex_noTTO": 0.7786407918765628
+        },
+        "final_metrics": {
+          "psnr": 13.838123186703386,
+          "ssim": 0.4365020822862099,
+          "lpips_vgg": 0.48674943580709656,
+          "lpips_alex": 0.474373031536053,
+          "psnr_noTTO": 13.838123186703386,
+          "ssim_noTTO": 0.4365020822862099,
+          "lpips_vgg_noTTO": 0.48674943580709656,
+          "lpips_alex_noTTO": 0.474373031536053
+        },
+        "keyframe_ate": 1.6418331002537911,
+        "keyframe_step_rmse": 1.4275413433295723,
+        "score_file": "outputs/bench/causal_anchored_pose/dl3dv_2/lightglue/scores_final.json",
+        "prefix": {
+          "95": {
+            "max_pose_element_diff": 0.007422369743229851,
+            "passed": false,
+            "worst_frame": 85,
+            "path": "outputs/bench/causal_anchored_pose/dl3dv_2/lightglue/prefix_check_95.json"
+          }
+        }
+      },
+      "smooth_lightglue": {
+        "frames": 290,
+        "methods": {
+          "lightglue_pnp": 276,
+          "velocity": 14
+        },
+        "motion_warm_starts": 0,
+        "config": {
+          "pnp_refinement": "smooth_radial",
+          "temporal_fallback": false,
+          "per_frame_pnp_seed": true,
+          "cudnn_deterministic": true,
+          "cudnn_tf32": false,
+          "matmul_tf32": false
+        },
+        "arrival_metrics": {
+          "psnr": 11.500056449298201,
+          "ssim": 0.3499992467719933,
+          "lpips_vgg": 0.6346803901524379,
+          "lpips_alex": 0.7898326088642252,
+          "psnr_noTTO": 11.500056449298201,
+          "ssim_noTTO": 0.3499992467719933,
+          "lpips_vgg_noTTO": 0.6346803901524379,
+          "lpips_alex_noTTO": 0.7898326088642252
+        },
+        "final_metrics": {
+          "psnr": 13.573479432073134,
+          "ssim": 0.43461276395567533,
+          "lpips_vgg": 0.4987842676454577,
+          "lpips_alex": 0.48844529323536773,
+          "psnr_noTTO": 13.573479432073134,
+          "ssim_noTTO": 0.43461276395567533,
+          "lpips_vgg_noTTO": 0.4987842676454577,
+          "lpips_alex_noTTO": 0.48844529323536773
+        },
+        "keyframe_ate": 2.326140516922111,
+        "keyframe_step_rmse": 1.6332414335843655,
+        "score_file": "outputs/bench/causal_anchored_pose/dl3dv_2/smooth_lightglue/scores_final.json",
+        "prefix": {
+          "95": {
+            "max_pose_element_diff": 0.00046603937944522666,
+            "passed": true,
+            "worst_frame": 88,
+            "path": "outputs/bench/causal_anchored_pose/dl3dv_2/smooth_lightglue/prefix_check_95.json"
+          }
+        }
+      },
+      "smooth_temporal": {
+        "frames": 290,
+        "methods": {
+          "lightglue_pnp": 230,
+          "temporal_lightglue_pnp": 60
+        },
+        "motion_warm_starts": 0,
+        "config": {
+          "pnp_refinement": "smooth_radial",
+          "temporal_fallback": true,
+          "per_frame_pnp_seed": true,
+          "cudnn_deterministic": true,
+          "cudnn_tf32": false,
+          "matmul_tf32": false
+        },
+        "arrival_metrics": {
+          "psnr": 12.981219271955819,
+          "ssim": 0.3685079126008626,
+          "lpips_vgg": 0.6011253038357044,
+          "lpips_alex": 0.7365076650833261,
+          "psnr_noTTO": 12.981219271955819,
+          "ssim_noTTO": 0.3685079126008626,
+          "lpips_vgg_noTTO": 0.6011253038357044,
+          "lpips_alex_noTTO": 0.7365076650833261
+        },
+        "final_metrics": {
+          "psnr": 14.481661822878081,
+          "ssim": 0.4668184551699408,
+          "lpips_vgg": 0.45389610369657646,
+          "lpips_alex": 0.42441795267935456,
+          "psnr_noTTO": 14.481661822878081,
+          "ssim_noTTO": 0.4668184551699408,
+          "lpips_vgg_noTTO": 0.45389610369657646,
+          "lpips_alex_noTTO": 0.42441795267935456
+        },
+        "keyframe_ate": 1.8546381276719988,
+        "keyframe_step_rmse": 1.5007907057371515,
+        "score_file": "outputs/bench/causal_anchored_pose/dl3dv_2/smooth_temporal/scores_final.json",
+        "prefix": {
+          "95": {
+            "max_pose_element_diff": 8.393719312271841e-06,
+            "passed": true,
+            "worst_frame": 71,
+            "path": "outputs/bench/causal_anchored_pose/dl3dv_2/smooth_temporal/prefix_check_95.json"
+          },
+          "155": {
+            "max_pose_element_diff": 0.00014082848052998642,
+            "passed": true,
+            "worst_frame": 128,
+            "path": "outputs/bench/causal_anchored_pose/dl3dv_2/smooth_temporal/prefix_check_155.json"
+          }
+        }
+      },
+      "lightglue_temporal": {
+        "frames": 290,
+        "methods": {
+          "lightglue_pnp": 212,
+          "temporal_lightglue_pnp": 78
+        },
+        "motion_warm_starts": 0,
+        "config": {
+          "pnp_refinement": "legacy_inlier_lm",
+          "temporal_fallback": true,
+          "per_frame_pnp_seed": false,
+          "cudnn_deterministic": true,
+          "cudnn_tf32": true,
+          "matmul_tf32": false
+        },
+        "arrival_metrics": {
+          "psnr": 13.37752779927747,
+          "ssim": 0.3907289010697398,
+          "lpips_vgg": 0.5867100427890646,
+          "lpips_alex": 0.7056686976860309,
+          "psnr_noTTO": 13.37752779927747,
+          "ssim_noTTO": 0.3907289010697398,
+          "lpips_vgg_noTTO": 0.5867100427890646,
+          "lpips_alex_noTTO": 0.7056686976860309
+        },
+        "final_metrics": {
+          "psnr": 14.581638780133478,
+          "ssim": 0.47698130206815126,
+          "lpips_vgg": 0.4536203227680305,
+          "lpips_alex": 0.4257843494415283,
+          "psnr_noTTO": 14.581638780133478,
+          "ssim_noTTO": 0.47698130206815126,
+          "lpips_vgg_noTTO": 0.4536203227680305,
+          "lpips_alex_noTTO": 0.4257843494415283
+        },
+        "keyframe_ate": 1.1655068872729493,
+        "keyframe_step_rmse": 1.1438689188651556,
+        "score_file": "outputs/bench/causal_anchored_pose/dl3dv_2/lightglue_temporal/scores_final.json",
+        "prefix": {
+          "95": {
+            "max_pose_element_diff": 0.003916126447989332,
+            "passed": false,
+            "worst_frame": 81,
+            "path": "outputs/bench/causal_anchored_pose/dl3dv_2/lightglue_temporal/prefix_check_95.json"
+          }
+        }
+      }
+    },
+    "kitti_07_cam2": {
+      "lightglue": {
+        "frames": 180,
+        "methods": {
+          "lightglue_pnp": 180
+        },
+        "motion_warm_starts": 0,
+        "config": {},
+        "arrival_metrics": {
+          "psnr": 14.64535502857632,
+          "ssim": 0.5229916701714198,
+          "lpips_vgg": 0.5602527293894026,
+          "lpips_alex": 0.6956143662333488,
+          "psnr_noTTO": 14.64535502857632,
+          "ssim_noTTO": 0.5229916701714198,
+          "lpips_vgg_noTTO": 0.5602527293894026,
+          "lpips_alex_noTTO": 0.6956143662333488
+        },
+        "final_metrics": {
+          "psnr": 15.786512316597832,
+          "ssim": 0.5818226238091787,
+          "lpips_vgg": 0.4591586583190494,
+          "lpips_alex": 0.4858193806476063,
+          "psnr_noTTO": 15.786512316597832,
+          "ssim_noTTO": 0.5818226238091787,
+          "lpips_vgg_noTTO": 0.4591586583190494,
+          "lpips_alex_noTTO": 0.4858193806476063
+        },
+        "keyframe_ate": 8.370447868946288,
+        "keyframe_step_rmse": 3.315518342624839,
+        "score_file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/lightglue/scores_final.json",
+        "prefix": {
+          "36": {
+            "max_pose_element_diff": 0.0002309508873890309,
+            "passed": true,
+            "worst_frame": 19,
+            "path": "outputs/bench/causal_anchored_pose/kitti_07_cam2/lightglue/prefix_check_36.json"
+          }
+        }
+      },
+      "smooth_lightglue": {
+        "frames": 180,
+        "methods": {
+          "lightglue_pnp": 180
+        },
+        "motion_warm_starts": 0,
+        "config": {
+          "pnp_refinement": "smooth_radial",
+          "temporal_fallback": false,
+          "per_frame_pnp_seed": true,
+          "cudnn_deterministic": true,
+          "cudnn_tf32": false,
+          "matmul_tf32": false
+        },
+        "arrival_metrics": {
+          "psnr": 14.549092324574788,
+          "ssim": 0.5227837332420879,
+          "lpips_vgg": 0.5597803599304623,
+          "lpips_alex": 0.6969431574145953,
+          "psnr_noTTO": 14.549092324574788,
+          "ssim_noTTO": 0.5227837332420879,
+          "lpips_vgg_noTTO": 0.5597803599304623,
+          "lpips_alex_noTTO": 0.6969431574145953
+        },
+        "final_metrics": {
+          "psnr": 15.644826152589586,
+          "ssim": 0.5821947221954663,
+          "lpips_vgg": 0.46507430689202417,
+          "lpips_alex": 0.5003464232716296,
+          "psnr_noTTO": 15.644826152589586,
+          "ssim_noTTO": 0.5821947221954663,
+          "lpips_vgg_noTTO": 0.46507430689202417,
+          "lpips_alex_noTTO": 0.5003464232716296
+        },
+        "keyframe_ate": 8.739727606174922,
+        "keyframe_step_rmse": 3.500219003402784,
+        "score_file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/smooth_lightglue/scores_final.json",
+        "prefix": {
+          "36": {
+            "max_pose_element_diff": 1.977873499552432e-06,
+            "passed": true,
+            "worst_frame": 34,
+            "path": "outputs/bench/causal_anchored_pose/kitti_07_cam2/smooth_lightglue/prefix_check_36.json"
+          }
+        }
+      },
+      "smooth_temporal": {
+        "frames": 180,
+        "methods": {
+          "lightglue_pnp": 180
+        },
+        "motion_warm_starts": 0,
+        "config": {
+          "pnp_refinement": "smooth_radial",
+          "temporal_fallback": true,
+          "per_frame_pnp_seed": true,
+          "cudnn_deterministic": true,
+          "cudnn_tf32": false,
+          "matmul_tf32": false
+        },
+        "arrival_metrics": {
+          "psnr": 14.537236462699042,
+          "ssim": 0.5224126511149936,
+          "lpips_vgg": 0.5603755954239104,
+          "lpips_alex": 0.6976121915711297,
+          "psnr_noTTO": 14.537236462699042,
+          "ssim_noTTO": 0.5224126511149936,
+          "lpips_vgg_noTTO": 0.5603755954239104,
+          "lpips_alex_noTTO": 0.6976121915711297
+        },
+        "final_metrics": {
+          "psnr": 15.610506163703072,
+          "ssim": 0.5820052863823043,
+          "lpips_vgg": 0.46315877371364167,
+          "lpips_alex": 0.4948843840095732,
+          "psnr_noTTO": 15.610506163703072,
+          "ssim_noTTO": 0.5820052863823043,
+          "lpips_vgg_noTTO": 0.46315877371364167,
+          "lpips_alex_noTTO": 0.4948843840095732
+        },
+        "keyframe_ate": 8.642070363262768,
+        "keyframe_step_rmse": 3.4414695907518555,
+        "score_file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/smooth_temporal/scores_final.json",
+        "prefix": {
+          "36": {
+            "max_pose_element_diff": 5.275380518254824e-06,
+            "passed": true,
+            "worst_frame": 35,
+            "path": "outputs/bench/causal_anchored_pose/kitti_07_cam2/smooth_temporal/prefix_check_36.json"
+          },
+          "105": {
+            "max_pose_element_diff": 0.01657553617383334,
+            "passed": false,
+            "worst_frame": 86,
+            "path": "outputs/bench/causal_anchored_pose/kitti_07_cam2/smooth_temporal/prefix_check_105.json"
+          }
+        }
+      },
+      "smooth_temporal_motion": {
+        "frames": 180,
+        "methods": {
+          "lightglue_pnp": 180
+        },
+        "motion_warm_starts": 144,
+        "config": {
+          "pnp_refinement": "smooth_radial",
+          "temporal_fallback": true,
+          "per_frame_pnp_seed": true,
+          "cudnn_deterministic": true,
+          "cudnn_tf32": false,
+          "matmul_tf32": false,
+          "motion_warm_start": true
+        },
+        "arrival_metrics": {
+          "psnr": 14.629673629336887,
+          "ssim": 0.5246399386061562,
+          "lpips_vgg": 0.5592440764109293,
+          "lpips_alex": 0.6930116429924965,
+          "psnr_noTTO": 14.629673629336887,
+          "ssim_noTTO": 0.5246399386061562,
+          "lpips_vgg_noTTO": 0.5592440764109293,
+          "lpips_alex_noTTO": 0.6930116429924965
+        },
+        "final_metrics": {
+          "psnr": 16.034044864442613,
+          "ssim": 0.5933091986510489,
+          "lpips_vgg": 0.45636601580513847,
+          "lpips_alex": 0.4864484426048067,
+          "psnr_noTTO": 16.034044864442613,
+          "ssim_noTTO": 0.5933091986510489,
+          "lpips_vgg_noTTO": 0.45636601580513847,
+          "lpips_alex_noTTO": 0.4864484426048067
+        },
+        "keyframe_ate": 7.834898930490156,
+        "keyframe_step_rmse": 3.1689835694216524,
+        "score_file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/smooth_temporal_motion/scores_final.json",
+        "prefix": {
+          "105": {
+            "max_pose_element_diff": 0.0010059904040842227,
+            "passed": false,
+            "worst_frame": 105,
+            "path": "outputs/bench/causal_anchored_pose/kitti_07_cam2/smooth_temporal_motion/prefix_check_105.json"
+          }
+        }
+      }
+    }
+  },
+  "equal_scene_psnr": {
+    "lightglue": 18.24569873659609,
+    "smooth_lightglue": 18.17233598772516,
+    "smooth_temporal": 18.464756494708247
+  }
+}

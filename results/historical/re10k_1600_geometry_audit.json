@@ -1,0 +1,57 @@
+{
+  "complete": true,
+  "expected_scenes": 1600,
+  "expected_source_videos": 339,
+  "audited_scenes": 1600,
+  "source_videos_with_all_target_clips_audited": 339,
+  "requested_pairs": 12800,
+  "matched_pairs": 12759,
+  "unavailable_pairs": 41,
+  "matched_correspondences": 3193728,
+  "fraction_correspondences_le_1px": 0.9803909412448398,
+  "equal_clip_distribution_of_clip_median_error_px": {
+    "count": 1600,
+    "mean": 0.15758710968056808,
+    "minimum": 0.07279847765252888,
+    "p50": 0.1391209843467559,
+    "p90": 0.19146135418130011,
+    "p95": 0.22300185366736047,
+    "p99": 0.3499348718072168,
+    "maximum": 3.258244875463981
+  },
+  "equal_source_video_distribution_of_mean_clip_median_error_px": {
+    "count": 339,
+    "mean": 0.15576031873042184,
+    "minimum": 0.07280752865894512,
+    "p50": 0.14060917652614496,
+    "p90": 0.1858223990411646,
+    "p95": 0.209596320419843,
+    "p99": 0.2895340083597144,
+    "maximum": 2.917723517115458
+  },
+  "pair_median_error_px": {
+    "count": 12759,
+    "mean": 0.21894140973946252,
+    "minimum": 0.05374345782387897,
+    "p50": 0.1509541334055784,
+    "p90": 0.2835297626666998,
+    "p95": 0.4063151035138327,
+    "p99": 1.0574664087594063,
+    "maximum": 60.17333406013656
+  },
+  "scenes_with_inspection_flags": 6,
+  "scene_flag_counts": {
+    "very_low_parallax_in_sample": 1,
+    "median_pair_official_pose_error_above_one_pixel": 5
+  },
+  "high_pair_error_count": 139,
+  "no_scene_dropped": true,
+  "supplied_data_modified": false,
+  "training_or_evaluation_protocol_modified": false,
+  "limitations": [
+    "Observations cover only completed diagnostic clips at the recorded time; no extrapolation to missing clips.",
+    "These are geometry diagnostic errors, not neural reconstruction PSNR/LPIPS or a new method gain.",
+    "Fixed captions, moving objects, low parallax and imperfect source SfM may affect the numbers; flags are inspection aids, never exclusion criteria.",
+    "Equal-video diagnostics are additional analysis; original scene-level benchmark metrics and data population stay unchanged."
+  ]
+}

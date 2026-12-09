@@ -1,0 +1,83 @@
+{
+  "manifest": "892d70eb6f18d4ca5917ecb71e281de73d5b4ebaa322eabba437f0b0f0336f86",
+  "trace": "31538f53ff6822709fe92b6ca9f3ba7ca135ce3cb089c4eb371455a2e2974914",
+  "map_history": "f3550b144b684e2e80a088c47d52e4afb487d0553880424fdfdf2a65cf8d6e9e",
+  "map": {
+    "path": "outputs/bench/causal_anchored_pose/waymo_405841/smooth_temporal/arrival_map.ply",
+    "sha256": "c2481b87de281044bc8e75474b3a88d4f3d7fc450ae1836bf5a326ecf5145fa2"
+  },
+  "track_size": [
+    512,
+    341
+  ],
+  "K_pixels": [
+    [
+      551.1193505112797,
+      0.0,
+      253.1136739773526
+    ],
+    [
+      0.0,
+      550.581148020546,
+      170.449441768907
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "K_raster": [
+    [
+      551.1193505112797,
+      0.0,
+      253.6136739773526
+    ],
+    [
+      0.0,
+      550.581148020546,
+      170.949441768907
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "available_frames": 199,
+  "keyframes": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160,
+    170,
+    180,
+    190
+  ],
+  "pose_steps": 24,
+  "map_steps": 24,
+  "native": {
+    "path": "build/dgr_znear/src/diff_gaussian_rasterization/_C.cpython-310-x86_64-linux-gnu.so",
+    "sha256": "8f76a56e8a181645761884ffa0cbea54564c60a7e716d0df6670db5bf2f26635"
+  },
+  "pnp_refinement": "smooth_radial",
+  "temporal_fallback": true,
+  "per_frame_pnp_seed": true,
+  "cudnn_deterministic": true,
+  "cudnn_tf32": false,
+  "matmul_tf32": false,
+  "peak_reserved_mib": 318.0
+}

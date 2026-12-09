@@ -1,0 +1,15 @@
+\section{Introduction}
+Sparse novel-view synthesis is useful when acquisition provides far fewer views than a conventional structure-from-motion pipeline would use. Removing input images affects scene coverage, camera estimation, and the evidence available for fitting appearance. These effects are coupled. A Gaussian whose observations disagree may spread to explain several misaligned rays, and an underobserved region can remain empty even when the retained cameras are correct. A generated image offers an additional appearance prior, but its content has to agree with the observations before it can improve a shared 3D representation.
+
+We study this problem using 3D Gaussian Splatting (3DGS)~\cite{kerbl20233dgs}. The first part measures the effect of the initializer in a dense setting. The second part uses S3PO-GS~\cite{cheng2025s3po} to compare Full and Sparse inputs when camera poses are unknown. The third part tests how observed views, rendered midpoints and frozen Difix~\cite{wu2025difix3d} can be combined in a closed loop. The experiments expose different sources of error, so each part reports its own observations, pose use, resolution, and image set.
+
+Our primary experiment is a chronological reconstruction. Given frame $i$, we estimate its camera using the current RGB and a Gaussian map built from sparse frames strictly earlier than $i$. We save the pose and the identity of that map. A sparse frame can update the map only after this step. A held-out frame contributes to its own localization and does not enter the map optimization. When refinement ends, we render at the saved poses. This protocol tests the combined effect of tracking, mapping and refinement and prevents later geometry from changing the poses used for evaluation.
+
+Two simple changes improve this pipeline in our three-scene study. LightGlue supplies correspondences to earlier images, and a smooth reprojection loss reduces the effect of crossing a hard inlier boundary during pose refinement. A previous-frame fallback reduces failure when the current frame has moved far from the last sparse observation. We evaluate them independently, compare them with a causal fixed-anchor bundle-adjustment variant, and measure whether rerunning truncated streams yields the same early trajectories to a specified tolerance. The image results improve on average, with a particularly useful effect on the wide-baseline scene. We also document the cases where better pose coverage does not translate into better images.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{figures/causal_pipeline.pdf}
+\caption{Chronological reconstruction and the evaluation contract. Each incoming frame is localized using the previous map. The camera and map revision are saved before a keyframe enters mapping. The two final refinement rounds use sparse mapping observations and generated views. Final evaluation holds the saved cameras fixed.}
+\label{fig:pipeline}
+\end{figure*}

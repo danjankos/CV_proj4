@@ -1,0 +1,415 @@
+{
+  "protocol": "Retrospective scene pilot. Training and teacher inputs are fixed sparse RGB. Scores use held-out RGB and reference poses aligned on sparse camera estimates, without test pose optimization.",
+  "raster": {
+    "path": "build/dgr_znear/src/diff_gaussian_rasterization/_C.cpython-310-x86_64-linux-gnu.so",
+    "sha256": "8f76a56e8a181645761884ffa0cbea54564c60a7e716d0df6670db5bf2f26635"
+  },
+  "camera_convention": {
+    "waymo-405841": {
+      "principal_point_old": {
+        "psnr": 20.53344306945801,
+        "ssim": 0.6673341274261475,
+        "lpips": 0.3713073700666428
+      },
+      "principal_point_training": {
+        "psnr": 20.550044059753418,
+        "ssim": 0.6673392117023468,
+        "lpips": 0.3709681272506714
+      },
+      "max_parity_delta": 0.0,
+      "fit": {
+        "aa_off_p020": {
+          "psnr": 20.397366523742676,
+          "ssim": 0.6617372989654541,
+          "lpips": 0.39349345266819
+        },
+        "aa_on_p020": {
+          "psnr": 20.482643413543702,
+          "ssim": 0.6654389768838882,
+          "lpips": 0.3962103798985481
+        },
+        "aa_on_p005": {
+          "psnr": 20.43388957977295,
+          "ssim": 0.660990971326828,
+          "lpips": 0.3916181430220604
+        },
+        "aa_on_p005_dc": {
+          "psnr": 20.42681179046631,
+          "ssim": 0.6603830367326736,
+          "lpips": 0.3907544851303101
+        },
+        "aa_on_p005_sh1": {
+          "psnr": 20.36120195388794,
+          "ssim": 0.6575608134269715,
+          "lpips": 0.3947275638580322
+        }
+      },
+      "files": [
+        "outputs/bench/course_pose_aa_pilot/waymo-405841/raster_replay.json",
+        "outputs/bench/course_pose_aa_pilot/waymo-405841/raster_fit.json"
+      ]
+    },
+    "dl3dv-2": {
+      "principal_point_old": {
+        "psnr": 23.260757827758788,
+        "ssim": 0.8208036184310913,
+        "lpips": 0.14126689583063126
+      },
+      "principal_point_training": {
+        "psnr": 24.724377059936522,
+        "ssim": 0.8812611639499665,
+        "lpips": 0.1267945297062397
+      },
+      "max_parity_delta": 0.0,
+      "fit": {
+        "aa_off_p020": {
+          "psnr": 23.735224723815918,
+          "ssim": 0.87020702958107,
+          "lpips": 0.14755486994981765
+        },
+        "aa_on_p020": {
+          "psnr": 23.808956146240234,
+          "ssim": 0.8690508425235748,
+          "lpips": 0.1562435023486614
+        },
+        "aa_on_p005": {
+          "psnr": 23.690662574768066,
+          "ssim": 0.8645002126693726,
+          "lpips": 0.1557711035013199
+        },
+        "aa_on_p005_dc": {
+          "psnr": 23.680436897277833,
+          "ssim": 0.8637834966182709,
+          "lpips": 0.15493484884500502
+        },
+        "aa_on_p005_sh1": {
+          "psnr": 23.621852302551268,
+          "ssim": 0.8589200496673584,
+          "lpips": 0.16537759602069854
+        }
+      },
+      "files": [
+        "outputs/bench/course_pose_aa_pilot/dl3dv-2/raster_replay.json",
+        "outputs/bench/course_pose_aa_pilot/dl3dv-2/raster_fit.json"
+      ]
+    },
+    "re10k-1": {
+      "principal_point_old": {
+        "psnr": 21.271766238742405,
+        "ssim": 0.8020331528451707,
+        "lpips": 0.10120737138721678
+      },
+      "principal_point_training": {
+        "psnr": 23.91332753499349,
+        "ssim": 0.8793878025478787,
+        "lpips": 0.08673056463400523
+      },
+      "max_parity_delta": 0.0,
+      "fit": {
+        "aa_off_p020": {
+          "psnr": 23.883047103881836,
+          "ssim": 0.8789279394679599,
+          "lpips": 0.09235060380564795
+        },
+        "aa_on_p020": {
+          "psnr": 23.865302827623154,
+          "ssim": 0.8792789048618741,
+          "lpips": 0.09531816591819127
+        },
+        "aa_on_p005": {
+          "psnr": 23.89426549275716,
+          "ssim": 0.8778915140363905,
+          "lpips": 0.09485674401124318
+        },
+        "aa_on_p005_dc": {
+          "psnr": 23.912373860677082,
+          "ssim": 0.8780636787414551,
+          "lpips": 0.09414915781882074
+        },
+        "aa_on_p005_sh1": {
+          "psnr": 23.880710813734268,
+          "ssim": 0.8759337067604065,
+          "lpips": 0.09662627594338523
+        }
+      },
+      "files": [
+        "outputs/bench/course_pose_aa_pilot/re10k-1/raster_replay.json",
+        "outputs/bench/course_pose_aa_pilot/re10k-1/raster_fit.json"
+      ]
+    }
+  },
+  "waymo_ba": {
+    "scores": {
+      "course_ba_control": {
+        "common_15": {
+          "ate_m": 0.6288312561203587,
+          "rotation_deg": 0.6681359003679647,
+          "comparison": {
+            "psnr": 19.393865013122557,
+            "ssim": 0.62873415350914,
+            "lpips": 0.45070525258779526
+          },
+          "training_size": {
+            "psnr": 19.30744571685791,
+            "ssim": 0.6607313990592957,
+            "lpips": 0.49790623039007187
+          }
+        },
+        "all_20": {
+          "ate_m": 0.6196169049552938,
+          "rotation_deg": 0.5933595095191887,
+          "comparison": {
+            "psnr": 19.466165351867676,
+            "ssim": 0.6325589567422867,
+            "lpips": 0.44983246773481367
+          },
+          "training_size": {
+            "psnr": 19.376894092559816,
+            "ssim": 0.6635854452848434,
+            "lpips": 0.4969247803092003
+          }
+        }
+      },
+      "course_ba_rgb": {
+        "common_15": {
+          "ate_m": 0.14000553860511478,
+          "rotation_deg": 0.5075266638357332,
+          "comparison": {
+            "psnr": 21.947482776641845,
+            "ssim": 0.6993746280670166,
+            "lpips": 0.35968405604362486
+          },
+          "training_size": {
+            "psnr": 21.743599033355714,
+            "ssim": 0.7126041561365127,
+            "lpips": 0.42328412979841235
+          }
+        },
+        "all_20": {
+          "ate_m": 0.136213564681727,
+          "rotation_deg": 0.42536961773955345,
+          "comparison": {
+            "psnr": 22.364752578735352,
+            "ssim": 0.7133374452590943,
+            "lpips": 0.3524988889694214
+          },
+          "training_size": {
+            "psnr": 22.15321054458618,
+            "ssim": 0.7243311941623688,
+            "lpips": 0.41652492731809615
+          }
+        }
+      },
+      "course_ba_soft": {
+        "common_15": {
+          "ate_m": 0.13934461128058423,
+          "rotation_deg": 0.5015190833032713,
+          "comparison": {
+            "psnr": 22.07623643875122,
+            "ssim": 0.7056201875209809,
+            "lpips": 0.3552658408880234
+          },
+          "training_size": {
+            "psnr": 21.880993556976318,
+            "ssim": 0.7185283690690994,
+            "lpips": 0.4190016910433769
+          }
+        },
+        "all_20": {
+          "ate_m": 0.13515853134553832,
+          "rotation_deg": 0.4223374418654847,
+          "comparison": {
+            "psnr": 22.469473361968994,
+            "ssim": 0.7182397753000259,
+            "lpips": 0.34841231554746627
+          },
+          "training_size": {
+            "psnr": 22.268603229522704,
+            "ssim": 0.7289278894662857,
+            "lpips": 0.4124632924795151
+          }
+        }
+      },
+      "course_ba_da3_init": {
+        "common_15": {
+          "ate_m": 0.13934461128058423,
+          "rotation_deg": 0.5015190833032713,
+          "comparison": {
+            "psnr": 22.119299697875977,
+            "ssim": 0.7087585240602493,
+            "lpips": 0.36503351777791976
+          },
+          "training_size": {
+            "psnr": 21.934200954437255,
+            "ssim": 0.7221821933984757,
+            "lpips": 0.4263740196824074
+          }
+        },
+        "all_20": {
+          "ate_m": 0.13515853134553832,
+          "rotation_deg": 0.4223374418654847,
+          "comparison": {
+            "psnr": 22.482423305511475,
+            "ssim": 0.720060184597969,
+            "lpips": 0.35887534022331236
+          },
+          "training_size": {
+            "psnr": 22.290872287750243,
+            "ssim": 0.7314061403274537,
+            "lpips": 0.42048396468162536
+          }
+        }
+      }
+    },
+    "common_15_gain_frames": 20,
+    "common_15_evaluated_frames": 20,
+    "da3_seed_agreement_mean": 0.6084261741863906,
+    "per_frame": "outputs/bench/course_pose_aa_pilot/waymo-405841/raster_ba.json",
+    "poses": "outputs/bench/course_pose_aa_pilot/waymo_soft_ba_warm/pose_scores.json"
+  },
+  "waymo_ba_aa": {
+    "scores": {
+      "aa_off_p020": {
+        "comparison": {
+          "psnr": 22.46227321624756,
+          "ssim": 0.7174922674894333,
+          "lpips": 0.3444878295063972
+        },
+        "training_size": {
+          "psnr": 22.258609580993653,
+          "ssim": 0.7280307739973069,
+          "lpips": 0.40845552533864976
+        }
+      },
+      "aa_on_p020": {
+        "comparison": {
+          "psnr": 22.580151081085205,
+          "ssim": 0.7210272580385209,
+          "lpips": 0.34745572209358216
+        },
+        "training_size": {
+          "psnr": 22.281239795684815,
+          "ssim": 0.7284192442893982,
+          "lpips": 0.40891134440898896
+        }
+      },
+      "aa_on_p005": {
+        "comparison": {
+          "psnr": 22.505008029937745,
+          "ssim": 0.7171569168567657,
+          "lpips": 0.34236674308776854
+        },
+        "training_size": {
+          "psnr": 22.190501403808593,
+          "ssim": 0.723967120051384,
+          "lpips": 0.4061057597398758
+        }
+      },
+      "aa_on_p005_dc": {
+        "comparison": {
+          "psnr": 22.49239091873169,
+          "ssim": 0.7165018200874329,
+          "lpips": 0.34112613946199416
+        },
+        "training_size": {
+          "psnr": 22.172593116760254,
+          "ssim": 0.7232132762670517,
+          "lpips": 0.40555921047925947
+        }
+      },
+      "aa_on_p005_sh1": {
+        "comparison": {
+          "psnr": 22.40892810821533,
+          "ssim": 0.7140612155199051,
+          "lpips": 0.3455001041293144
+        },
+        "training_size": {
+          "psnr": 22.08898115158081,
+          "ssim": 0.7210502207279206,
+          "lpips": 0.4098631665110588
+        }
+      }
+    },
+    "per_frame": "outputs/bench/course_pose_aa_pilot/waymo-405841/raster_combined.json"
+  },
+  "dl3dv_surface": {
+    "added": 671,
+    "baseline": {
+      "psnr": 23.621852302551268,
+      "ssim": 0.8589200496673584,
+      "lpips": 0.16537759602069854
+    },
+    "fitted": {
+      "psnr": 23.62296943664551,
+      "ssim": 0.8589676082134247,
+      "lpips": 0.1653561845421791
+    },
+    "per_frame": "outputs/bench/course_pose_aa_pilot/dl3dv-2/surface/surface.json"
+  },
+  "dl3dv_teachers": {
+    "scores": {
+      "real_only": [
+        {
+          "psnr": 23.619200706481934,
+          "ssim": 0.8568307280540466,
+          "lpips": 0.1562863014638424
+        },
+        {
+          "psnr": 23.567440795898438,
+          "ssim": 0.8532511353492737,
+          "lpips": 0.1585935354232788
+        }
+      ],
+      "difix": [
+        {
+          "psnr": 23.93109188079834,
+          "ssim": 0.8699054419994354,
+          "lpips": 0.13911476135253906
+        },
+        {
+          "psnr": 24.116165351867675,
+          "ssim": 0.8712513983249665,
+          "lpips": 0.13510102704167365
+        }
+      ],
+      "three_state": [
+        {
+          "psnr": 23.745751190185548,
+          "ssim": 0.8628822028636932,
+          "lpips": 0.15077748596668245
+        },
+        {
+          "psnr": 23.796710586547853,
+          "ssim": 0.8628604769706726,
+          "lpips": 0.1494337074458599
+        }
+      ]
+    },
+    "per_frame": "outputs/bench/course_pose_aa_pilot/dl3dv-2/teachers/teacher_scores.json"
+  },
+  "waymo_ray_mass": {
+    "baseline": {
+      "psnr": 22.268603229522704,
+      "ssim": 0.7289278894662857,
+      "lpips": 0.4124632924795151
+    },
+    "scores": {
+      "real_only": {
+        "psnr": 22.175179767608643,
+        "ssim": 0.7238321661949157,
+        "lpips": 0.4081202015280724
+      },
+      "omega_ray_mass": {
+        "psnr": 22.1755708694458,
+        "ssim": 0.7238465011119842,
+        "lpips": 0.4081307962536812
+      },
+      "da3_gate_ray_mass": {
+        "psnr": 22.175596618652342,
+        "ssim": 0.7238470137119293,
+        "lpips": 0.4081241101026535
+      }
+    },
+    "per_frame": "outputs/bench/course_pose_aa_pilot/waymo-405841/ray_mass/ray_mass.json"
+  }
+}

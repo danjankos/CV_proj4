@@ -1,0 +1,77 @@
+{
+  "manifest": "fe9e60a5fde61b9087e6e988ff299e6fc048ca0d0f5e1104fb0411b1ac6356e8",
+  "trace": "ec6319dc972436ea42e34cc41488c48a2646fb6c1ba379155d62c856410dd54f",
+  "map_history": "8ff6acbcf3a650856a3250f8cf89936b9b22c40833602653965864b6ac175cae",
+  "map": {
+    "path": "outputs/bench/causal_anchored_pose/kitti_07_cam2/lk/arrival_map.ply",
+    "sha256": "9951d62da58c255b5d786a0a24bf50b90efdea40d7fc9670f6e55ee03b41e0c4"
+  },
+  "track_size": [
+    512,
+    155
+  ],
+  "K_pixels": [
+    [
+      295.2942042414356,
+      0.0,
+      251.06794257748777
+    ],
+    [
+      0.0,
+      296.21388108108107,
+      76.41787027027026
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "K_raster": [
+    [
+      295.2942042414356,
+      0.0,
+      251.56794257748777
+    ],
+    [
+      0.0,
+      296.21388108108107,
+      76.91787027027026
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "available_frames": 200,
+  "keyframes": [
+    0,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60,
+    70,
+    80,
+    90,
+    100,
+    110,
+    120,
+    130,
+    140,
+    150,
+    160,
+    170,
+    180,
+    190
+  ],
+  "pose_steps": 24,
+  "map_steps": 24,
+  "native": {
+    "path": "build/dgr_znear/src/diff_gaussian_rasterization/_C.cpython-310-x86_64-linux-gnu.so",
+    "sha256": "8f76a56e8a181645761884ffa0cbea54564c60a7e716d0df6670db5bf2f26635"
+  },
+  "peak_reserved_mib": 132.0
+}

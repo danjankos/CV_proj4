@@ -1,0 +1,27 @@
+{
+  "scene": "waymo_106762",
+  "per_frame": {
+    "1": {
+      "psnr_noTTO": 0.0,
+      "ssim_noTTO": 0.0,
+      "lpips_vgg_noTTO": 0.0,
+      "lpips_alex_noTTO": 0.0
+    },
+    "99": {
+      "psnr_noTTO": 0.0,
+      "ssim_noTTO": 0.0,
+      "lpips_vgg_noTTO": 0.0,
+      "lpips_alex_noTTO": 0.0
+    },
+    "197": {
+      "psnr_noTTO": 0.0,
+      "ssim_noTTO": 0.0,
+      "lpips_vgg_noTTO": 0.0,
+      "lpips_alex_noTTO": 0.0
+    }
+  },
+  "map": {
+    "path": "archive/experiments/brpo_approx_pose_20261118_r4/waymo_106762/G_final.ply",
+    "sha256": "aca4ac9e5a091ee22cce93546cd6b87476283691faf5d32d1f645ce0a26682aa"
+  }
+}

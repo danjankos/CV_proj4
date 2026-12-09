@@ -1,0 +1,27 @@
+{
+  "scene": "kitti_07_cam2",
+  "per_frame": {
+    "1": {
+      "psnr_noTTO": 0.0,
+      "ssim_noTTO": 0.0,
+      "lpips_vgg_noTTO": 0.0,
+      "lpips_alex_noTTO": 0.0
+    },
+    "101": {
+      "psnr_noTTO": 0.0,
+      "ssim_noTTO": 0.0,
+      "lpips_vgg_noTTO": 0.0,
+      "lpips_alex_noTTO": 0.0
+    },
+    "199": {
+      "psnr_noTTO": 0.0,
+      "ssim_noTTO": 0.0,
+      "lpips_vgg_noTTO": 0.0,
+      "lpips_alex_noTTO": 0.0
+    }
+  },
+  "map": {
+    "path": "archive/experiments/brpo_approx_pose_20261118_r2/kitti_07_cam2/G_final.ply",
+    "sha256": "57361353f2c199bffae79b952538f90e8b31d523d56f5a668006fde3a33929c0"
+  }
+}

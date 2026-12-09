@@ -1,0 +1,82 @@
+\section{Experiments}
+\subsection{Data, protocols, and metrics}
+Course scenes are Waymo-405841~\cite{sun2020waymo,waymo_open_dataset}, DL3DV-2~\cite{ling2024dl3dv}, and RE10K-1~\cite{zhou2018stereomag}. We use one of ten frames for Waymo sparse input and one of thirty for DL3DV and RE10K. KITTI 07 is an additional automotive sequence for chronological tracking. The archived dense initialization and S3PO Full/Sparse studies use the course held-out split. The chronological experiment scores all non-keyframe images in its registered streams. Waymo contributes 179 images, DL3DV contributes 290, and KITTI contributes 180. The chronological DL3DV stream is capped to 300 frames and has ten sparse keyframes. The full course slice has eleven sparse inputs. RE10K is included in the course and offline analyses.
+
+We report PSNR, SSIM, LPIPS~\cite{zhang2018lpips}, and center ATE after a similarity alignment~\cite{umeyama1991}. The pose alignment measures geometric error and is not applied to cameras used in causal final rendering. Course Part 1 and Part 2 use VGG LPIPS. In the chronological experiment we report VGG and AlexNet LPIPS separately. The native near cutoff is 0.01 reconstruction units. We checked the loaded binary hash and rerendered frozen reference frames from accepted poses using the same resolution and metrics. The registered reference score differences were zero in the final local runs. The different observation sets across experiments are recorded with the results.
+
+\begin{table*}[t]
+\centering
+\caption{Archived course Part 1. All rows use 30,000 3DGS updates. The initializer used the full RGB sequence, and the subsequent optimization held out course test images. Each scene's ATE uses its own reference units. Timing comes from the archived runs.}
+\label{tab:dense}
+\small
+\input{tables/dense}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{figures/dense_curves.pdf}
+\caption{Archived course Part 1 test PSNR during Gaussian fitting. VGGT-$\Omega$ improves over VGGT in all three final rows of Table~\ref{tab:dense}. A higher rendering score in the initializer's camera frame can coexist with more trajectory error.}
+\label{fig:dense}
+\end{figure*}
+
+\subsection{Part 1. Dense initialization}
+Table~\ref{tab:dense} and Figure~\ref{fig:dense} show that \omegaV{} improves over the earlier VGGT initializer by 5.43 dB on DL3DV, 2.81 dB on Waymo, and 6.11 dB on RE10K. COLMAP reaches the highest final PSNR on all three archived settings. Its Waymo initialization takes over 3,000 seconds, compared with 185 seconds for \omegaV{}. The same Waymo COLMAP row shows high rendering PSNR and much larger fitted trajectory error. Rendering in a reconstructed camera frame can hide a geometric discrepancy even as the optimizer explains the images well. These results support reporting camera error, quality and runtime together.
+
+The convergence curves show why one early checkpoint cannot select a universal initializer. Several DL3DV curves improve nonmonotonically, and the relative gap between methods narrows as Gaussian optimization absorbs some initialization errors. The neural methods and COLMAP also differ in point selection and training preparation. The experiment does not isolate a specific backbone design change.
+
+\begin{table*}[t]
+\centering
+\caption{Archived course Part 2 with S3PO-GS. The 0 and 300 columns specify final-map pose optimization steps on the scored image. ATE and time come from the original tracker. The two input settings have different sampling densities and pose support.}
+\label{tab:s3po}
+\small
+\input{tables/s3po}
+\end{table*}
+
+\subsection{Part 2. Full versus Sparse}
+The sparse stream reduces input views from 179 to 20 for Waymo, 296 to 11 for DL3DV, and 270 to 10 for RE10K. Sparse tracking degrades most on DL3DV. Its ATE rises from 0.0288 to 1.60 in scene units, and no-TTO PSNR falls from 25.67 to 13.35 dB. Waymo has a smaller rendering drop before the 300-step pose adjustment, whereas the final-map pose adjustment produces an appreciable change in absolute PSNR. On RE10K, the sparse trajectory has a lower fitted ATE than Full, but its rendering score drops. This result highlights differing camera counts and alignments. It provides no evidence that sparse sampling improves camera recovery in general.
+
+The archived Part 2 score with 300 optimization steps uses the held-out photograph to determine the scored camera. That feedback can compensate for coordinate and tracking discrepancies. We therefore report it alongside the zero-update result, and assess the streaming method below using the camera estimates obtained when each frame arrived.
+
+\begin{table*}[t]
+\centering
+\caption{Causal final reconstruction after two equal Difix rounds. PSNR columns compare the tracking front ends. SSIM and both LPIPS columns describe the smooth PnP with previous-frame fallback variant. All methods use the same held-out frame IDs and zero final scoring pose steps.}
+\label{tab:causal}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\input{tables/causal}
+\end{table*}
+
+\subsection{Part 3. Causal refinement}
+In Table~\ref{tab:causal}, the three-scene mean rises from 17.83 dB with PyrLK to 18.25 dB with LightGlue. The smooth solver and previous-frame fallback raise the LightGlue mean to 18.46 dB. Waymo rises from 25.11 to 25.30 dB, DL3DV rises from 13.84 to 14.48 dB, and KITTI falls from 15.79 to 15.61 dB for that fixed configuration. In Waymo the previous-frame fallback never activates, which attributes that scene's change to the smooth-solver configuration. Small differences between the smooth variants can also come from repeat-run numerical variation.
+
+The temporal effect is larger in DL3DV. Adding only the previous-frame fallback to the original LightGlue improves final PSNR by 0.74 dB. It substitutes temporal PnP on 78 held-out frames. With the smooth solver, the fallback activates on 60 held-out frames. Both fallback variants reduce velocity-only initializations from 13 to zero. Smooth refinement alone improves prefix agreement but drops DL3DV rendering PSNR to 13.57 dB. Camera initialization, fallback coverage and final rendering therefore need separate evaluation.
+
+The causal fixed-anchor BA receives a lower final PSNR than LightGlue on each scene. For Waymo, its keyframe step-length RMSE rises from 0.93 to 1.41 m after fitting the global scale. This can happen when fixed historical anchors preserve an inaccurate local baseline and new triangulation inherits it. In the offline Waymo experiment, a joint sparse BA is free to refine early cameras. On the 15-anchor retrospective comparison, it reduces center ATE from 0.629 to 0.139 m and improves zero-TTO rendering from 19.39 to 22.08 dB for a fresh map. We keep these offline results distinct from the locked-pose causal scores.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{figures/causal_examples.jpg}
+\caption{Causal radiance reconstruction before and after the two final Difix rounds. Rendered columns use the same sealed pose per row. Absolute mean RGB residual is shown at right on a fixed scale from black (0) to yellow (0.30 or above). The DL3DV rows illustrate persistent errors in the wider-baseline region. Small image extracts are included to illustrate the recorded results.}
+\label{fig:qual}
+\end{figure*}
+
+\subsection{Teacher and representation ablations}
+Our same-start DL3DV test begins from one frozen map and uses two rounds of 700 updates per arm. Real-only reaches 23.57 dB. Bidirectional Difix reaches 24.12 dB while VGG LPIPS drops from 0.159 to 0.135. A three-state teacher combining Difix and ArtiFixer reaches 23.80 dB. It helps selected occluded regions but reroutes some pixels that already have a useful one-sided reference. The experiment supports the image-only teacher for the fixed main configuration. Its reference-aligned zero-TTO protocol and image subset differ from Table~\ref{tab:causal}.
+
+We also isolated camera convention effects. Restoring the principal-point convention on frozen offline maps improves DL3DV by 1.46 dB and RE10K by 2.64 dB, with a 0.02 dB effect on Waymo at the comparison size. Matched AA continuations and SH expansion do not give consistent quality gains. Stereo-supported placement of 671 extra Gaussians gives approximately 0.001 dB on the DL3DV comparison split. DA3-based initialization filtering gives 0.04 dB on the Waymo pilot while increasing LPIPS. These trials motivate keeping the final representation and teacher simple.
+
+For additional scene coverage we release an archived 20-scene six-round study, including course RE10K and extra scenes from multiple dataset families. Under its completed-map 300-step pose evaluation, mean PSNR is 23.44 dB for real-only and 23.90 dB for Difix, with gains on 18 of 20 scenes. These branches were run with matched optimizer schedules and different Round 0 map bytes. This is supplementary evidence over more scenes, while the same-start experiment and the chronological table address distinct, tighter questions.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.94\textwidth]{figures/prefix_replay.pdf}
+\caption{Numerical replay of truncated input streams. Curves compare each prefix with the matching full run. A pose difference below $10^{-3}$ passes the registered tolerance. The shorter LightGlue prefixes end at their original cutoffs. Smooth PnP with temporal fallback is shown up to the longer cutoffs. KITTI displays the largest later discrepancy.}
+\label{fig:replay}
+\end{figure*}
+
+\subsection{Replay, failure cases and limitations}
+In a short prefix replay, the smooth solver with temporal fallback stays below $10^{-5}$ on all three scenes. On longer prefixes, the largest matrix-element differences are $8.77\times10^{-6}$ for Waymo (105 frames after bootstrap), $1.41\times10^{-4}$ for DL3DV (155), and $1.66\times10^{-2}$ for KITTI (105). The portfolio of comparisons in Figure~\ref{fig:replay} shows that smooth refinement can remove much of the change induced by a hard inlier boundary. At longer horizons, registration can still select a different initial hypothesis, and an admitted pose can carry that difference into later geometry.
+
+For KITTI the first large change occurs at a keyframe arrival. A motion-warm-start variant reduces the 105-frame maximum to 0.001006 and raises the final scene score to 16.03 dB. It falls just above the fixed 0.001 tolerance and remains a diagnostic. The final pose audit uses checksums of the saved trace and prior map revisions. This directly verifies which pose each completed run used for scoring. It does not require independent training runs to have bitwise-identical CUDA map states.
+
+Visual differences in Figure~\ref{fig:qual} illustrate that edge ghosting and brightness differences can be improved while larger missing or misplaced structures persist. Restored views are correlated with their inputs and can introduce textures inconsistent with a neighboring real image. Missing coverage in the observed views can prevent reliable depth triangulation. The number of causal scenes is small, the streaming mapping schedule is lightweight, and the 512-pixel \omegaV{} checkpoint's authors recommend a different reproduction checkpoint for benchmark comparisons. Our results characterize this course pipeline under a registered local protocol. Further evaluation on disjoint scenes and the reproduction checkpoint is needed for wider benchmarking claims.

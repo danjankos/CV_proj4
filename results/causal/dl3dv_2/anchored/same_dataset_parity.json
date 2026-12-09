@@ -1,0 +1,27 @@
+{
+  "scene": "dl3dv_1",
+  "per_frame": {
+    "1": {
+      "psnr_noTTO": 0.0,
+      "ssim_noTTO": 0.0,
+      "lpips_vgg_noTTO": 0.0,
+      "lpips_alex_noTTO": 0.0
+    },
+    "151": {
+      "psnr_noTTO": 0.0,
+      "ssim_noTTO": 0.0,
+      "lpips_vgg_noTTO": 0.0,
+      "lpips_alex_noTTO": 0.0
+    },
+    "299": {
+      "psnr_noTTO": 0.0,
+      "ssim_noTTO": 0.0,
+      "lpips_vgg_noTTO": 0.0,
+      "lpips_alex_noTTO": 0.0
+    }
+  },
+  "map": {
+    "path": "archive/experiments/brpo_approx_pose_20261118_r2/dl3dv_1/G_final.ply",
+    "sha256": "32dd113606ed72020050fea7c495a15faf34da14c279698eac075aa44ac2f188"
+  }
+}

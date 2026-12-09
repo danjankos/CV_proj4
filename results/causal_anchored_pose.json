@@ -1,0 +1,1199 @@
+{
+  "scope": "Three-scene chronological pilot. Pose tracking uses 24 frozen-previous-map steps. Mapping uses sparse arrivals only. Final rendering evaluates the sealed test poses with zero pose optimisation.",
+  "scene_results": {
+    "waymo_405841": {
+      "lk": {
+        "frames": 179,
+        "arrival_metrics": {
+          "psnr": 21.971536892086434,
+          "ssim": 0.785320824417988,
+          "lpips_vgg": 0.44419755749196316,
+          "lpips_alex": 0.5259439735439236,
+          "psnr_noTTO": 21.971536892086434,
+          "ssim_noTTO": 0.785320824417988,
+          "lpips_vgg_noTTO": 0.44419755749196316,
+          "lpips_alex_noTTO": 0.5259439735439236
+        },
+        "methods": {
+          "lk_pnp": 174,
+          "velocity": 5
+        },
+        "keyframe_ate_centers": 2.412076380722612,
+        "test_ate_in_keyframe_alignment": 2.5834263033570237,
+        "keyframe_step_length_rmse": 1.0762174084010672,
+        "accepted_ba": 0,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "b9968013b8d394d2802adf4d78a697dbfa5ad6d5d4a8e0b0c749eec674212bc3",
+        "score_file": "outputs/bench/causal_anchored_pose/waymo_405841/lk/scores.json",
+        "scoring_tto_steps": 0,
+        "final_metrics": {
+          "psnr": 24.55658671842607,
+          "ssim": 0.8285674902313914,
+          "lpips_vgg": 0.35245352367449073,
+          "lpips_alex": 0.3413657537718725,
+          "psnr_noTTO": 24.55658671842607,
+          "ssim_noTTO": 0.8285674902313914,
+          "lpips_vgg_noTTO": 0.35245352367449073,
+          "lpips_alex_noTTO": 0.3413657537718725
+        },
+        "final_score_file": "outputs/bench/causal_anchored_pose/waymo_405841/lk/scores_final.json",
+        "difix_rounds": [
+          {
+            "round": 1,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 19,
+            "fractions": [
+              0.5
+            ]
+          },
+          {
+            "round": 2,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 57,
+            "fractions": [
+              0.25,
+              0.5,
+              0.75
+            ]
+          }
+        ]
+      },
+      "lightglue": {
+        "frames": 179,
+        "arrival_metrics": {
+          "psnr": 22.35898839428438,
+          "ssim": 0.7926907905653202,
+          "lpips_vgg": 0.4380230482397133,
+          "lpips_alex": 0.5140532523227137,
+          "psnr_noTTO": 22.35898839428438,
+          "ssim_noTTO": 0.7926907905653202,
+          "lpips_vgg_noTTO": 0.4380230482397133,
+          "lpips_alex_noTTO": 0.5140532523227137
+        },
+        "methods": {
+          "lightglue_pnp": 179
+        },
+        "keyframe_ate_centers": 2.375586839525728,
+        "test_ate_in_keyframe_alignment": 2.5145516812798276,
+        "keyframe_step_length_rmse": 0.9330382436063336,
+        "accepted_ba": 0,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "15575f54942b69b51ab5723648cb6c5b5808dc0608f12e5942b1e0a4a59fb881",
+        "score_file": "outputs/bench/causal_anchored_pose/waymo_405841/lightglue/scores.json",
+        "scoring_tto_steps": 0,
+        "prefix_replay": {
+          "file": "outputs/bench/causal_anchored_pose/waymo_405841/lightglue/prefix_check_36.json",
+          "stop": 36,
+          "max_abs_c2w": 0.00127515790999852,
+          "passed": false,
+          "worst_frame": 28
+        },
+        "final_metrics": {
+          "psnr": 25.11246070648705,
+          "ssim": 0.8391187707139127,
+          "lpips_vgg": 0.3389584443755656,
+          "lpips_alex": 0.32041908942121367,
+          "psnr_noTTO": 25.11246070648705,
+          "ssim_noTTO": 0.8391187707139127,
+          "lpips_vgg_noTTO": 0.3389584443755656,
+          "lpips_alex_noTTO": 0.32041908942121367
+        },
+        "final_score_file": "outputs/bench/causal_anchored_pose/waymo_405841/lightglue/scores_final.json",
+        "difix_rounds": [
+          {
+            "round": 1,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 19,
+            "fractions": [
+              0.5
+            ]
+          },
+          {
+            "round": 2,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 57,
+            "fractions": [
+              0.25,
+              0.5,
+              0.75
+            ]
+          }
+        ]
+      },
+      "anchored": {
+        "frames": 179,
+        "arrival_metrics": {
+          "psnr": 21.83074727404717,
+          "ssim": 0.7825468192553388,
+          "lpips_vgg": 0.4453204027767288,
+          "lpips_alex": 0.5280250803718354,
+          "psnr_noTTO": 21.83074727404717,
+          "ssim_noTTO": 0.7825468192553388,
+          "lpips_vgg_noTTO": 0.4453204027767288,
+          "lpips_alex_noTTO": 0.5280250803718354
+        },
+        "methods": {
+          "lightglue_pnp": 179
+        },
+        "keyframe_ate_centers": 3.5095056105567584,
+        "test_ate_in_keyframe_alignment": 3.62795441474425,
+        "keyframe_step_length_rmse": 1.4134690364629154,
+        "accepted_ba": 17,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "96a38d1974d826c7356eabf5837b81626d2add7c96c36c16c7ccadc3f7c9658c",
+        "score_file": "outputs/bench/causal_anchored_pose/waymo_405841/anchored/scores.json",
+        "scoring_tto_steps": 0,
+        "prefix_replay": {
+          "file": "outputs/bench/causal_anchored_pose/waymo_405841/anchored/prefix_check_36.json",
+          "stop": 36,
+          "max_abs_c2w": 0.00038523684546132374,
+          "passed": true,
+          "worst_frame": 7
+        },
+        "final_metrics": {
+          "psnr": 24.322474154680133,
+          "ssim": 0.8229348579598539,
+          "lpips_vgg": 0.35442781581558996,
+          "lpips_alex": 0.34192065053811954,
+          "psnr_noTTO": 24.322474154680133,
+          "ssim_noTTO": 0.8229348579598539,
+          "lpips_vgg_noTTO": 0.35442781581558996,
+          "lpips_alex_noTTO": 0.34192065053811954
+        },
+        "final_score_file": "outputs/bench/causal_anchored_pose/waymo_405841/anchored/scores_final.json",
+        "difix_rounds": [
+          {
+            "round": 1,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 19,
+            "fractions": [
+              0.5
+            ]
+          },
+          {
+            "round": 2,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 57,
+            "fractions": [
+              0.25,
+              0.5,
+              0.75
+            ]
+          }
+        ]
+      },
+      "anchored_guard": {
+        "frames": 179,
+        "arrival_metrics": {
+          "psnr": 22.202312469482422,
+          "ssim": 0.788735420677249,
+          "lpips_vgg": 0.4406574939549302,
+          "lpips_alex": 0.5172862961638574,
+          "psnr_noTTO": 22.202312469482422,
+          "ssim_noTTO": 0.788735420677249,
+          "lpips_vgg_noTTO": 0.4406574939549302,
+          "lpips_alex_noTTO": 0.5172862961638574
+        },
+        "methods": {
+          "lightglue_pnp": 179
+        },
+        "keyframe_ate_centers": 2.373403458763526,
+        "test_ate_in_keyframe_alignment": 2.5134904828244267,
+        "keyframe_step_length_rmse": 0.8971533275965085,
+        "accepted_ba": 16,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "e1ddbebd5e92663afc07e6fe73039aab32f0d7c4b58346c327c87b6768938b90",
+        "score_file": "outputs/bench/causal_anchored_pose/waymo_405841/anchored_guard/scores.json",
+        "scoring_tto_steps": 0,
+        "prefix_replay": {
+          "file": "outputs/bench/causal_anchored_pose/waymo_405841/anchored_guard/prefix_check_36.json",
+          "stop": 36,
+          "max_abs_c2w": 0.0015664200364332581,
+          "passed": false,
+          "worst_frame": 36
+        }
+      }
+    },
+    "dl3dv_2": {
+      "lk": {
+        "frames": 290,
+        "arrival_metrics": {
+          "psnr": 12.453327315429162,
+          "ssim": 0.374112570594097,
+          "lpips_vgg": 0.6070541221519996,
+          "lpips_alex": 0.730868594399814,
+          "psnr_noTTO": 12.453327315429162,
+          "ssim_noTTO": 0.374112570594097,
+          "lpips_vgg_noTTO": 0.6070541221519996,
+          "lpips_alex_noTTO": 0.730868594399814
+        },
+        "methods": {
+          "lk_pnp": 264,
+          "velocity": 26
+        },
+        "keyframe_ate_centers": 3.5944143442621677,
+        "test_ate_in_keyframe_alignment": 3.5509194820046814,
+        "keyframe_step_length_rmse": 2.2816895026758988,
+        "accepted_ba": 0,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "005dbd56e301e9d919a2ecf860975b859b6439aefd582656e2c0d653ba7f9f80",
+        "score_file": "outputs/bench/causal_anchored_pose/dl3dv_2/lk/scores.json",
+        "scoring_tto_steps": 0,
+        "final_metrics": {
+          "psnr": 14.134905520800887,
+          "ssim": 0.4403637235534602,
+          "lpips_vgg": 0.4910680681467056,
+          "lpips_alex": 0.4702470324162779,
+          "psnr_noTTO": 14.134905520800887,
+          "ssim_noTTO": 0.4403637235534602,
+          "lpips_vgg_noTTO": 0.4910680681467056,
+          "lpips_alex_noTTO": 0.4702470324162779
+        },
+        "final_score_file": "outputs/bench/causal_anchored_pose/dl3dv_2/lk/scores_final.json",
+        "difix_rounds": [
+          {
+            "round": 1,
+            "steps": 3000,
+            "sparse": [
+              0,
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270
+            ],
+            "pseudo": 9,
+            "fractions": [
+              0.5
+            ]
+          },
+          {
+            "round": 2,
+            "steps": 3000,
+            "sparse": [
+              0,
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270
+            ],
+            "pseudo": 27,
+            "fractions": [
+              0.25,
+              0.5,
+              0.75
+            ]
+          }
+        ]
+      },
+      "lightglue": {
+        "frames": 290,
+        "arrival_metrics": {
+          "psnr": 11.96931450942467,
+          "ssim": 0.3347553767520806,
+          "lpips_vgg": 0.6388680441626187,
+          "lpips_alex": 0.7786407918765628,
+          "psnr_noTTO": 11.96931450942467,
+          "ssim_noTTO": 0.3347553767520806,
+          "lpips_vgg_noTTO": 0.6388680441626187,
+          "lpips_alex_noTTO": 0.7786407918765628
+        },
+        "methods": {
+          "lightglue_pnp": 277,
+          "velocity": 13
+        },
+        "keyframe_ate_centers": 1.6418331002537911,
+        "test_ate_in_keyframe_alignment": 1.9526900894142083,
+        "keyframe_step_length_rmse": 1.4275413433295723,
+        "accepted_ba": 0,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "0000827d22cced670d87bd81a8ee53a2f8befaa6d1966a3fac9098345f56d726",
+        "score_file": "outputs/bench/causal_anchored_pose/dl3dv_2/lightglue/scores.json",
+        "scoring_tto_steps": 0,
+        "prefix_replay": {
+          "file": "outputs/bench/causal_anchored_pose/dl3dv_2/lightglue/prefix_check_95.json",
+          "stop": 95,
+          "max_abs_c2w": 0.007422369743229851,
+          "passed": false,
+          "worst_frame": 85
+        },
+        "final_metrics": {
+          "psnr": 13.838123186703386,
+          "ssim": 0.4365020822862099,
+          "lpips_vgg": 0.48674943580709656,
+          "lpips_alex": 0.474373031536053,
+          "psnr_noTTO": 13.838123186703386,
+          "ssim_noTTO": 0.4365020822862099,
+          "lpips_vgg_noTTO": 0.48674943580709656,
+          "lpips_alex_noTTO": 0.474373031536053
+        },
+        "final_score_file": "outputs/bench/causal_anchored_pose/dl3dv_2/lightglue/scores_final.json",
+        "difix_rounds": [
+          {
+            "round": 1,
+            "steps": 3000,
+            "sparse": [
+              0,
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270
+            ],
+            "pseudo": 9,
+            "fractions": [
+              0.5
+            ]
+          },
+          {
+            "round": 2,
+            "steps": 3000,
+            "sparse": [
+              0,
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270
+            ],
+            "pseudo": 27,
+            "fractions": [
+              0.25,
+              0.5,
+              0.75
+            ]
+          }
+        ]
+      },
+      "anchored": {
+        "frames": 290,
+        "arrival_metrics": {
+          "psnr": 11.18298250888956,
+          "ssim": 0.3314799433124476,
+          "lpips_vgg": 0.6365307594167775,
+          "lpips_alex": 0.7871749610736453,
+          "psnr_noTTO": 11.18298250888956,
+          "ssim_noTTO": 0.3314799433124476,
+          "lpips_vgg_noTTO": 0.6365307594167775,
+          "lpips_alex_noTTO": 0.7871749610736453
+        },
+        "methods": {
+          "lightglue_pnp": 279,
+          "velocity": 11
+        },
+        "keyframe_ate_centers": 2.89325696911183,
+        "test_ate_in_keyframe_alignment": 3.3716048563241436,
+        "keyframe_step_length_rmse": 1.81112336058136,
+        "accepted_ba": 2,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "8c88148332a8f5abbb0fde1f4756d8da67b04450269fd31a590c801c3e3636d5",
+        "score_file": "outputs/bench/causal_anchored_pose/dl3dv_2/anchored/scores.json",
+        "scoring_tto_steps": 0,
+        "prefix_replay": {
+          "file": "outputs/bench/causal_anchored_pose/dl3dv_2/anchored/prefix_check_95.json",
+          "stop": 95,
+          "max_abs_c2w": 0.4365201203081823,
+          "passed": false,
+          "worst_frame": 89
+        },
+        "final_metrics": {
+          "psnr": 12.54809584946468,
+          "ssim": 0.39720640521624995,
+          "lpips_vgg": 0.5313172988850495,
+          "lpips_alex": 0.5313654038412817,
+          "psnr_noTTO": 12.54809584946468,
+          "ssim_noTTO": 0.39720640521624995,
+          "lpips_vgg_noTTO": 0.5313172988850495,
+          "lpips_alex_noTTO": 0.5313654038412817
+        },
+        "final_score_file": "outputs/bench/causal_anchored_pose/dl3dv_2/anchored/scores_final.json",
+        "difix_rounds": [
+          {
+            "round": 1,
+            "steps": 3000,
+            "sparse": [
+              0,
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270
+            ],
+            "pseudo": 9,
+            "fractions": [
+              0.5
+            ]
+          },
+          {
+            "round": 2,
+            "steps": 3000,
+            "sparse": [
+              0,
+              30,
+              60,
+              90,
+              120,
+              150,
+              180,
+              210,
+              240,
+              270
+            ],
+            "pseudo": 27,
+            "fractions": [
+              0.25,
+              0.5,
+              0.75
+            ]
+          }
+        ]
+      },
+      "anchored_guard": {
+        "frames": 290,
+        "arrival_metrics": {
+          "psnr": 12.45921604551118,
+          "ssim": 0.35698910360706265,
+          "lpips_vgg": 0.6214566411643193,
+          "lpips_alex": 0.7674041419193662,
+          "psnr_noTTO": 12.45921604551118,
+          "ssim_noTTO": 0.35698910360706265,
+          "lpips_vgg_noTTO": 0.6214566411643193,
+          "lpips_alex_noTTO": 0.7674041419193662
+        },
+        "methods": {
+          "lightglue_pnp": 203,
+          "temporal_lightglue_pnp": 86,
+          "velocity": 1
+        },
+        "keyframe_ate_centers": 2.3841547090829884,
+        "test_ate_in_keyframe_alignment": 2.7096741206328883,
+        "keyframe_step_length_rmse": 1.3773233028162046,
+        "accepted_ba": 1,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "21b72cfa2e2bf7d1c25db2a9c9458c8323dd1fa8628262b0211ea2118565412f",
+        "score_file": "outputs/bench/causal_anchored_pose/dl3dv_2/anchored_guard/scores.json",
+        "scoring_tto_steps": 0,
+        "prefix_replay": {
+          "file": "outputs/bench/causal_anchored_pose/dl3dv_2/anchored_guard/prefix_check_95.json",
+          "stop": 95,
+          "max_abs_c2w": 0.003611398148514744,
+          "passed": false,
+          "worst_frame": 80
+        }
+      }
+    },
+    "kitti_07_cam2": {
+      "lk": {
+        "frames": 180,
+        "arrival_metrics": {
+          "psnr": 13.86406552526686,
+          "ssim": 0.5024394808544053,
+          "lpips_vgg": 0.5775242591897647,
+          "lpips_alex": 0.7203673698835903,
+          "psnr_noTTO": 13.86406552526686,
+          "ssim_noTTO": 0.5024394808544053,
+          "lpips_vgg_noTTO": 0.5775242591897647,
+          "lpips_alex_noTTO": 0.7203673698835903
+        },
+        "methods": {
+          "lk_pnp": 164,
+          "velocity": 16
+        },
+        "keyframe_ate_centers": 9.572623446976761,
+        "test_ate_in_keyframe_alignment": 10.278852408478853,
+        "keyframe_step_length_rmse": 6.6591590710929855,
+        "accepted_ba": 0,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "ec6319dc972436ea42e34cc41488c48a2646fb6c1ba379155d62c856410dd54f",
+        "score_file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/lk/scores.json",
+        "scoring_tto_steps": 0,
+        "final_metrics": {
+          "psnr": 14.785877217186822,
+          "ssim": 0.5516577086514897,
+          "lpips_vgg": 0.48894336703750824,
+          "lpips_alex": 0.5252101984288957,
+          "psnr_noTTO": 14.785877217186822,
+          "ssim_noTTO": 0.5516577086514897,
+          "lpips_vgg_noTTO": 0.48894336703750824,
+          "lpips_alex_noTTO": 0.5252101984288957
+        },
+        "final_score_file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/lk/scores_final.json",
+        "difix_rounds": [
+          {
+            "round": 1,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 19,
+            "fractions": [
+              0.5
+            ]
+          },
+          {
+            "round": 2,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 57,
+            "fractions": [
+              0.25,
+              0.5,
+              0.75
+            ]
+          }
+        ]
+      },
+      "lightglue": {
+        "frames": 180,
+        "arrival_metrics": {
+          "psnr": 14.64535502857632,
+          "ssim": 0.5229916701714198,
+          "lpips_vgg": 0.5602527293894026,
+          "lpips_alex": 0.6956143662333488,
+          "psnr_noTTO": 14.64535502857632,
+          "ssim_noTTO": 0.5229916701714198,
+          "lpips_vgg_noTTO": 0.5602527293894026,
+          "lpips_alex_noTTO": 0.6956143662333488
+        },
+        "methods": {
+          "lightglue_pnp": 180
+        },
+        "keyframe_ate_centers": 8.370447868946288,
+        "test_ate_in_keyframe_alignment": 9.557171790217891,
+        "keyframe_step_length_rmse": 3.315518342624839,
+        "accepted_ba": 0,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "99933355beb10c80b8a66d52627729edd76791c7486618352b51a9985bd655f4",
+        "score_file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/lightglue/scores.json",
+        "scoring_tto_steps": 0,
+        "prefix_replay": {
+          "file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/lightglue/prefix_check_36.json",
+          "stop": 36,
+          "max_abs_c2w": 0.0002309508873890309,
+          "passed": true,
+          "worst_frame": 19
+        },
+        "final_metrics": {
+          "psnr": 15.786512316597832,
+          "ssim": 0.5818226238091787,
+          "lpips_vgg": 0.4591586583190494,
+          "lpips_alex": 0.4858193806476063,
+          "psnr_noTTO": 15.786512316597832,
+          "ssim_noTTO": 0.5818226238091787,
+          "lpips_vgg_noTTO": 0.4591586583190494,
+          "lpips_alex_noTTO": 0.4858193806476063
+        },
+        "final_score_file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/lightglue/scores_final.json",
+        "difix_rounds": [
+          {
+            "round": 1,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 19,
+            "fractions": [
+              0.5
+            ]
+          },
+          {
+            "round": 2,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 57,
+            "fractions": [
+              0.25,
+              0.5,
+              0.75
+            ]
+          }
+        ]
+      },
+      "anchored": {
+        "frames": 180,
+        "arrival_metrics": {
+          "psnr": 13.73708003891839,
+          "ssim": 0.49727823336919147,
+          "lpips_vgg": 0.5834395324190458,
+          "lpips_alex": 0.7301036948959033,
+          "psnr_noTTO": 13.73708003891839,
+          "ssim_noTTO": 0.49727823336919147,
+          "lpips_vgg_noTTO": 0.5834395324190458,
+          "lpips_alex_noTTO": 0.7301036948959033
+        },
+        "methods": {
+          "lightglue_pnp": 180
+        },
+        "keyframe_ate_centers": 8.493975350872143,
+        "test_ate_in_keyframe_alignment": 9.903415253502992,
+        "keyframe_step_length_rmse": 3.5182882655525525,
+        "accepted_ba": 12,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "6cba1ba13b8d6df1942f16278078e296383f946d9421e9e5c6eee5d1e40ff646",
+        "score_file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/anchored/scores.json",
+        "scoring_tto_steps": 0,
+        "prefix_replay": {
+          "file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/anchored/prefix_check_36.json",
+          "stop": 36,
+          "max_abs_c2w": 0.0027462951254002554,
+          "passed": false,
+          "worst_frame": 35
+        },
+        "final_metrics": {
+          "psnr": 14.447141345342,
+          "ssim": 0.5340529332558314,
+          "lpips_vgg": 0.5003611021571689,
+          "lpips_alex": 0.5427437214387788,
+          "psnr_noTTO": 14.447141345342,
+          "ssim_noTTO": 0.5340529332558314,
+          "lpips_vgg_noTTO": 0.5003611021571689,
+          "lpips_alex_noTTO": 0.5427437214387788
+        },
+        "final_score_file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/anchored/scores_final.json",
+        "difix_rounds": [
+          {
+            "round": 1,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 19,
+            "fractions": [
+              0.5
+            ]
+          },
+          {
+            "round": 2,
+            "steps": 3000,
+            "sparse": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100,
+              110,
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180,
+              190
+            ],
+            "pseudo": 57,
+            "fractions": [
+              0.25,
+              0.5,
+              0.75
+            ]
+          }
+        ]
+      },
+      "anchored_guard": {
+        "frames": 180,
+        "arrival_metrics": {
+          "psnr": 14.395633872350057,
+          "ssim": 0.5156798693868849,
+          "lpips_vgg": 0.563182603319486,
+          "lpips_alex": 0.7002605352136824,
+          "psnr_noTTO": 14.395633872350057,
+          "ssim_noTTO": 0.5156798693868849,
+          "lpips_vgg_noTTO": 0.563182603319486,
+          "lpips_alex_noTTO": 0.7002605352136824
+        },
+        "methods": {
+          "lightglue_pnp": 177,
+          "temporal_lightglue_pnp": 3
+        },
+        "keyframe_ate_centers": 8.415962130889724,
+        "test_ate_in_keyframe_alignment": 9.569982215582579,
+        "keyframe_step_length_rmse": 3.432918074092416,
+        "accepted_ba": 5,
+        "accepted_parity_max_delta": 0.0,
+        "trace": "ed691fc937fdff23933bcdfb948173e78e1083d382e8d67bc5d55004413f1974",
+        "score_file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/anchored_guard/scores.json",
+        "scoring_tto_steps": 0,
+        "prefix_replay": {
+          "file": "outputs/bench/causal_anchored_pose/kitti_07_cam2/anchored_guard/prefix_check_36.json",
+          "stop": 36,
+          "max_abs_c2w": 0.00014555992107095905,
+          "passed": true,
+          "worst_frame": 13
+        }
+      }
+    }
+  },
+  "equal_scene_mean_final_psnr": {
+    "lk": 17.825789818804594,
+    "lightglue": 18.24569873659609,
+    "anchored": 17.105903783162272
+  },
+  "offline_waymo_iteration_check": {
+    "cap100": {
+      "solver": {
+        "tracks": 3651,
+        "nfev": 100,
+        "converged": false,
+        "initial_cost": 60952.16432828354,
+        "cost": 51217.28130408891,
+        "max_pose_change": 0.006312891797839171,
+        "message": "The maximum number of function evaluations is exceeded."
+      },
+      "aligned_metrics": {
+        "ate_m": 0.13934435111549073,
+        "rotation_deg": 0.5014825146612825,
+        "step_length_rmse_m": 0.058490418634589675,
+        "ten_frame_step_rmse_m": 0.055361391418107496,
+        "segments": [
+          {
+            "start": "000000",
+            "end": "000010",
+            "reference_m": 1.13785285797102,
+            "estimate_m": 1.1600670631869763
+          },
+          {
+            "start": "000010",
+            "end": "000020",
+            "reference_m": 2.2514677276464337,
+            "estimate_m": 2.3253565764868838
+          },
+          {
+            "start": "000020",
+            "end": "000030",
+            "reference_m": 3.164366737605768,
+            "estimate_m": 3.1929542559604407
+          },
+          {
+            "start": "000030",
+            "end": "000040",
+            "reference_m": 3.916104468091785,
+            "estimate_m": 3.994802326123041
+          },
+          {
+            "start": "000040",
+            "end": "000050",
+            "reference_m": 4.604788447245953,
+            "estimate_m": 4.499274170696261
+          },
+          {
+            "start": "000050",
+            "end": "000060",
+            "reference_m": 4.637234404269303,
+            "estimate_m": 4.623730401621646
+          },
+          {
+            "start": "000060",
+            "end": "000070",
+            "reference_m": 4.0773234446430955,
+            "estimate_m": 4.039148369653801
+          },
+          {
+            "start": "000070",
+            "end": "000080",
+            "reference_m": 3.3737471504982923,
+            "estimate_m": 3.412059122211081
+          },
+          {
+            "start": "000080",
+            "end": "000090",
+            "reference_m": 3.164387568027326,
+            "estimate_m": 3.119619353461927
+          },
+          {
+            "start": "000090",
+            "end": "000110",
+            "reference_m": 6.743875113018413,
+            "estimate_m": 6.738944093594354
+          },
+          {
+            "start": "000110",
+            "end": "000130",
+            "reference_m": 8.50842696301726,
+            "estimate_m": 8.60613336049578
+          },
+          {
+            "start": "000130",
+            "end": "000150",
+            "reference_m": 10.418370370643036,
+            "estimate_m": 10.460141292888792
+          },
+          {
+            "start": "000150",
+            "end": "000160",
+            "reference_m": 5.8329775768178225,
+            "estimate_m": 5.870928168790978
+          },
+          {
+            "start": "000160",
+            "end": "000190",
+            "reference_m": 18.8854150681473,
+            "estimate_m": 18.96243003685568
+          }
+        ]
+      }
+    },
+    "cap400": {
+      "solver": {
+        "tracks": 3651,
+        "nfev": 400,
+        "converged": false,
+        "initial_cost": 60952.16432828354,
+        "cost": 50149.074485369296,
+        "max_pose_change": 0.01003412443029228,
+        "message": "The maximum number of function evaluations is exceeded."
+      },
+      "aligned_metrics": {
+        "ate_m": 0.13621761937759164,
+        "rotation_deg": 0.5039740436281451,
+        "step_length_rmse_m": 0.058944392795062965,
+        "ten_frame_step_rmse_m": 0.056601696947092876,
+        "segments": [
+          {
+            "start": "000000",
+            "end": "000010",
+            "reference_m": 1.13785285797102,
+            "estimate_m": 1.159430561311118
+          },
+          {
+            "start": "000010",
+            "end": "000020",
+            "reference_m": 2.2514677276464337,
+            "estimate_m": 2.325885319658947
+          },
+          {
+            "start": "000020",
+            "end": "000030",
+            "reference_m": 3.164366737605768,
+            "estimate_m": 3.194980521656276
+          },
+          {
+            "start": "000030",
+            "end": "000040",
+            "reference_m": 3.916104468091785,
+            "estimate_m": 4.000127070805631
+          },
+          {
+            "start": "000040",
+            "end": "000050",
+            "reference_m": 4.604788447245953,
+            "estimate_m": 4.49870579734275
+          },
+          {
+            "start": "000050",
+            "end": "000060",
+            "reference_m": 4.637234404269303,
+            "estimate_m": 4.62850742920616
+          },
+          {
+            "start": "000060",
+            "end": "000070",
+            "reference_m": 4.0773234446430955,
+            "estimate_m": 4.041701527547736
+          },
+          {
+            "start": "000070",
+            "end": "000080",
+            "reference_m": 3.3737471504982923,
+            "estimate_m": 3.4150944543489286
+          },
+          {
+            "start": "000080",
+            "end": "000090",
+            "reference_m": 3.164387568027326,
+            "estimate_m": 3.1169051527875493
+          },
+          {
+            "start": "000090",
+            "end": "000110",
+            "reference_m": 6.743875113018413,
+            "estimate_m": 6.731023769818982
+          },
+          {
+            "start": "000110",
+            "end": "000130",
+            "reference_m": 8.50842696301726,
+            "estimate_m": 8.603008103342795
+          },
+          {
+            "start": "000130",
+            "end": "000150",
+            "reference_m": 10.418370370643036,
+            "estimate_m": 10.460398076788609
+          },
+          {
+            "start": "000150",
+            "end": "000160",
+            "reference_m": 5.8329775768178225,
+            "estimate_m": 5.8713723053013664
+          },
+          {
+            "start": "000160",
+            "end": "000190",
+            "reference_m": 18.8854150681473,
+            "estimate_m": 18.961095858336286
+          }
+        ]
+      }
+    }
+  },
+  "native_sha256": "8f76a56e8a181645761884ffa0cbea54564c60a7e716d0df6670db5bf2f26635"
+}

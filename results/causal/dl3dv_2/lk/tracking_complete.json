@@ -1,0 +1,67 @@
+{
+  "manifest": "6cceba147178f17eba7096bb7e897276b1c8d21f051fe9f250f5e884de93dadc",
+  "trace": "005dbd56e301e9d919a2ecf860975b859b6439aefd582656e2c0d653ba7f9f80",
+  "map_history": "902b9da9ae8412dd239dc8b6e245e9a835c95949255b97b525bb9158c944a922",
+  "map": {
+    "path": "outputs/bench/causal_anchored_pose/dl3dv_2/lk/arrival_map.ply",
+    "sha256": "7e8421c4cd7dc72db45756900ed0923babaa1b7ff32dfa71bb030ab93dbc7672"
+  },
+  "track_size": [
+    256,
+    256
+  ],
+  "K_pixels": [
+    [
+      204.04751133835617,
+      0.0,
+      128.0
+    ],
+    [
+      0.0,
+      204.08942211958524,
+      128.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "K_raster": [
+    [
+      204.04751133835617,
+      0.0,
+      128.5
+    ],
+    [
+      0.0,
+      204.08942211958524,
+      128.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "available_frames": 300,
+  "keyframes": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270
+  ],
+  "pose_steps": 24,
+  "map_steps": 24,
+  "native": {
+    "path": "build/dgr_znear/src/diff_gaussian_rasterization/_C.cpython-310-x86_64-linux-gnu.so",
+    "sha256": "8f76a56e8a181645761884ffa0cbea54564c60a7e716d0df6670db5bf2f26635"
+  },
+  "peak_reserved_mib": 80.0
+}

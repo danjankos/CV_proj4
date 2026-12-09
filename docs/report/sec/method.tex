@@ -1,0 +1,33 @@
+\section{Method}
+\subsection{Calibrated data and Gaussian rendering}
+For a view with camera-to-world pose $T_i$ and intrinsics $K_i$, the renderer projects a set of Gaussians with centers, covariances, colors, and opacities and composes them in depth order. We bind each camera matrix to the pixel dimensions it describes. If $s_x$ and $s_y$ are resize factors, the image-coordinate principal point is transformed as $c'_j=s_jc_j+(s_j-1)/2$. The rasterizer maps a point at normalized device coordinate zero to the midpoint of the pixel centers. We therefore form its projection with $c'_j+0.5$. A fit made with the older projection code is replayed with the convention it used during training. We verify the near-culling threshold in the native extension, since a Python projection setting alone does not change the binary's early culling test.
+
+\subsection{Dense and sparse baselines}
+The dense stage initializes structure from COLMAP, VGGT, or \omegaV{} and optimizes a Gaussian image loss for 30,000 updates. The reported dense initializer consumed the full available RGB sequence. The subsequent 3DGS optimizer excluded the course test images from its photometric updates. This means the initializers could use information from those RGB images, including depth and appearance. Part 1 measures the performance of the archived dense pipelines under that convention.
+
+For the unknown-pose study, we run S3PO-GS from RGB and calibrated intrinsics. Full uses the non-test observations and Sparse uses the course stride. We report tracking ATE independently of any image-based pose adjustment at render evaluation. We also keep two image scores for this historical experiment. One uses the aligned reference initialization without further updates. The second optimizes only the target pose against the target RGB for 300 steps while the completed Gaussian model is frozen. Camera evaluation after this optimization measures a different quantity from streaming tracking.
+
+\subsection{Causal camera registration}
+Let $G_{<i}$ denote the latest Gaussian map built strictly before $i$. The first sparse image defines the coordinate gauge. The second sparse image initializes a relative pose from a two-view \omegaV{} packet once both images are available. Later packets contain at most the current sparse observation and its predecessor. We use the latest rendered keyframe depth to scale the packet by a robust median on jointly valid pixels. The method uses the original 512-pixel \omegaV{} checkpoint in the archive.
+
+For an arriving RGB frame we match SuperPoint features with LightGlue to up to two admitted keyframes. A matched pixel $u_j$ in an earlier view is backprojected using the depth $z_j$ rendered from $G_{<i}$ at the sealed earlier camera. The world point is
+\begin{equation}
+X_j = T_j \, \big[z_j K_j^{-1}\tilde u_j;1\big].
+\end{equation}
+We remove duplicate target feature IDs and use an EPNP RANSAC initialization for the current camera. The original LightGlue variant optimizes the RANSAC inliers using an unweighted least-squares pass. Our variant seeds RANSAC per frame and uses a continuous radial robust loss over all valid candidate matches. With 2D reprojection residual $e_j(T)$, the pose objective is
+\begin{equation}
+\min_T \sum_j \frac{\|e_j(T)\|^2}{1+\|e_j(T)\|^2/\sigma^2},
+\qquad \sigma=2\text{ pixels}.
+\end{equation}
+We use the analytic projection Jacobian and fix the cuDNN and TF32 options for the smooth variants. The objective assigns smoothly decreasing influence to larger residuals. The initial hypothesis, acceptance check and fallback decision still depend on correspondence support.
+
+If sparse-anchor PnP has fewer than 32 supporting matches, we can match the immediately preceding RGB and render its depth from $G_{<i}$ at its saved pose. We use this PnP solution when it has sufficient support. A velocity estimate is available when geometric initialization is unavailable. This additional RGB observation is used for tracking only. We then run 24 pose-only photometric steps against $G_{<i}$ and save the result before any map update. The release includes a diagnostic variant that also warm-starts the smooth solve from the motion prediction when the matches support it.
+
+The fixed-anchor BA ablation triangulates feature tracks against up to three admitted keyframes. It solves for incoming camera and local landmark positions while historical poses stay fixed. A weak prior from incoming \omegaV{} depth regularizes the solve. This preserves the historical gauge but inherits scale and pose errors from previous decisions. An offline BA comparison is also included. It uses all sparse RGB images jointly and is evaluated separately.
+
+\subsection{Gaussian updates and two-round completion}
+At a sparse arrival we backproject the new depth into the sealed camera, add Gaussians on a four-pixel grid, and run 24 map updates using admitted keyframes. During arrival mapping, these updates adjust color, opacity, and scale. They preserve historical cameras. Each non-keyframe is localized on the current map revision, and no image loss from that frame updates the map.
+
+The final refinement stage alternates render, restore and fit. For each adjacent sparse pair we create a synthetic camera by interpolating translation and applying spherical interpolation to rotation. The first round uses the midpoint. The second round uses the first quarter, midpoint and third quarter. We restore each render twice with Difix using the left and right real observations. We estimate visibility using depth reprojection and compare restored colors with projected sparse reference colors. These terms weight the two teacher predictions and the confidence of each synthetic training pixel. Weakly supported pixels receive a small fixed weight. The restored image is a frozen target for the Gaussian fit.
+
+Each round uses 3,000 optimizer updates, alternates real and synthetic views in expectation, preserves Gaussian count, and holds all cameras fixed. The final map is evaluated with exactly the saved earlier test cameras. In a separate every-arm-same-start ablation, we compare real-only optimization, Difix, and a three-state image-plus-video teacher. The same-start test uses fewer updates per round than the main causal comparison. Its purpose is to estimate the effect of teacher supervision when starting from an identical reconstruction.

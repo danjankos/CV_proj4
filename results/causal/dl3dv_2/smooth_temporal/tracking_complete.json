@@ -1,0 +1,73 @@
+{
+  "manifest": "6cceba147178f17eba7096bb7e897276b1c8d21f051fe9f250f5e884de93dadc",
+  "trace": "f5160b4c4a63f5c06c79de4fee7c08c4940b3c2954eb6c067af7917e201ab18e",
+  "map_history": "8d0a2ec02af16970c74429c3615749b65afc10052c5a840db2bc2e5c9fb96093",
+  "map": {
+    "path": "outputs/bench/causal_anchored_pose/dl3dv_2/smooth_temporal/arrival_map.ply",
+    "sha256": "2fb64e0fe774ac37aa09b05265d9dc8a4e8c99420d23ddd399e6761bd3d5735c"
+  },
+  "track_size": [
+    256,
+    256
+  ],
+  "K_pixels": [
+    [
+      204.04751133835617,
+      0.0,
+      128.0
+    ],
+    [
+      0.0,
+      204.08942211958524,
+      128.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "K_raster": [
+    [
+      204.04751133835617,
+      0.0,
+      128.5
+    ],
+    [
+      0.0,
+      204.08942211958524,
+      128.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "available_frames": 300,
+  "keyframes": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270
+  ],
+  "pose_steps": 24,
+  "map_steps": 24,
+  "native": {
+    "path": "build/dgr_znear/src/diff_gaussian_rasterization/_C.cpython-310-x86_64-linux-gnu.so",
+    "sha256": "8f76a56e8a181645761884ffa0cbea54564c60a7e716d0df6670db5bf2f26635"
+  },
+  "pnp_refinement": "smooth_radial",
+  "temporal_fallback": true,
+  "per_frame_pnp_seed": true,
+  "cudnn_deterministic": true,
+  "cudnn_tf32": false,
+  "matmul_tf32": false,
+  "peak_reserved_mib": 160.0
+}

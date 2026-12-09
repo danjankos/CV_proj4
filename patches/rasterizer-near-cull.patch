@@ -1,0 +1,14 @@
+# 11-05: near cull 0.2 -> 0.01 scene units (= Cam znear). The stock 0.2 assumes metre-like units; VGGT-Omega worlds are 6-112x smaller, so the
+# stock cull hid 10-43% of the input pixels (STATUS 11-05 NEAR-CULL BUG FOUND). Applies to the CUDA source and, unchanged, to the ROCm port (same line).
+# Built separately (dd build/dgr_znear/src, DiamondHill build_dgr_znear/) and selected with PYTHONPATH; the shared envs still hold the stock build.
+--- a/diff-gaussian-rasterization/cuda_rasterizer/auxiliary.h	2026-10-17 15:08:33.968993693 -0500
++++ b/diff-gaussian-rasterization/cuda_rasterizer/auxiliary.h	2026-11-05 10:19:20.724295071 -0600
+@@ -163,7 +163,7 @@
+ 	float3 p_proj = { p_hom.x * p_w, p_hom.y * p_w, p_hom.z * p_w };
+ 	p_view = transformPoint4x3(p_orig, viewmatrix);
+ 
+-	if (p_view.z <= 0.2f)// || ((p_proj.x < -1.3 || p_proj.x > 1.3 || p_proj.y < -1.3 || p_proj.y > 1.3)))
++	if (p_view.z <= 0.01f)// || ((p_proj.x < -1.3 || p_proj.x > 1.3 || p_proj.y < -1.3 || p_proj.y > 1.3)))
+ 	{
+ 		if (prefiltered)
+ 		{

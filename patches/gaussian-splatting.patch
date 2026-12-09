@@ -1,0 +1,13 @@
+diff --git a/scene/dataset_readers.py b/scene/dataset_readers.py
+index 493d98d..72d1da2 100644
+--- a/scene/dataset_readers.py
++++ b/scene/dataset_readers.py
+@@ -179,6 +179,8 @@ def readColmapSceneInfo(path, images, depths, eval, train_test_exp, llffhold=8):
+     if eval:
+         if "360" in path:
+             llffhold = 8
++        if os.path.exists(os.path.join(path, "sparse/0", "test.txt")):
++            llffhold = 0  # [CV Project 4 patch] an explicit test list overrides LLFF hold-out
+         if llffhold:
+             print("------------LLFF HOLD-------------")
+             cam_names = [cam_extrinsics[cam_id].name for cam_id in cam_extrinsics]

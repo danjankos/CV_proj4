@@ -1,0 +1,74 @@
+{
+  "trace": "005dbd56e301e9d919a2ecf860975b859b6439aefd582656e2c0d653ba7f9f80",
+  "mapping": "902b9da9ae8412dd239dc8b6e245e9a835c95949255b97b525bb9158c944a922",
+  "train_size": [
+    256,
+    256
+  ],
+  "K_raster": [
+    [
+      204.04751133835617,
+      0.0,
+      128.5
+    ],
+    [
+      0.0,
+      204.08942211958524,
+      128.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "map": {
+    "path": "outputs/bench/causal_anchored_pose/dl3dv_2/lk/difix_r2.ply",
+    "sha256": "7d9fd18fcaf8d50362bed5fc1058b8ac5a5f1328be43a5997c7d7398789709b5"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "steps": 3000,
+      "sparse": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270
+      ],
+      "pseudo": 9,
+      "fractions": [
+        0.5
+      ]
+    },
+    {
+      "round": 2,
+      "steps": 3000,
+      "sparse": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270
+      ],
+      "pseudo": 27,
+      "fractions": [
+        0.25,
+        0.5,
+        0.75
+      ]
+    }
+  ],
+  "pose_steps": 0
+}
