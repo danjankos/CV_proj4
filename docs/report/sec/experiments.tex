@@ -96,10 +96,10 @@ We branch the same sealed trajectory and arrival map into two continuations on e
 \label{fig:pseudo-view}
 \end{figure}
 
-Both arms improve substantially over Round 0 (Table~\ref{tab:causal-teacher}). With equal scene weights, real-only reaches 21.80 dB compared with 21.31 dB with Difix. Real-only leads by 0.63 dB on DL3DV and 0.80 dB on RE10K. The Waymo gap narrows to 0.03 dB after the second round. Real-only yields lower final VGG LPIPS in all three scenes. Figure~\ref{fig:qual} shows recoverable details and remaining wide-baseline errors. The RE10K extension uses 10 admitted views and 269 test poses, with zero velocity-only initializations. Its prefix replay through frame 95 agrees within $2.41\times10^{-5}$.
+Both arms improve substantially over Round 0 (Table~\ref{tab:causal-teacher}). With equal scene weights, real-only reaches 21.80 dB compared with 21.31 dB with Difix. Real-only leads by 0.63 dB on DL3DV and 0.80 dB on RE10K. The Waymo gap narrows to 0.03 dB after the second round. Real-only yields lower final VGG LPIPS in all three scenes. Figure~\ref{fig:qual} shows recoverable details and remaining wide-baseline errors. Because the shared causal $R_0$ is a lightweight streaming arrival map updated for only 24 steps per keyframe (e.g., 17.42 dB on RE10K in Figures~\ref{fig:qual} and~\ref{fig:pseudo-view}), real-only devotes all 6,000 updates to converging on sharp real views, whereas Difix diverts half of the update budget to targets rendered from an under-converged, pose-drifted map. The RE10K extension uses 10 admitted views and 269 test poses, with zero velocity-only initializations. Its prefix replay through frame 95 agrees within $2.41\times10^{-5}$.
 
 \subsection{Offline teacher and representation ablations}
-The reference-aligned DL3DV pilot in Table~\ref{tab:teacher-pilot} holds a different starting map and course test subset fixed for two rounds of 700 updates. Bidirectional Difix leads real-only by 0.55 dB and lowers VGG LPIPS from 0.159 to 0.135. The image/video gate helps some occluded pixels and reroutes some with a useful one-sided reference. The opposite causal ranking highlights the dependence on the starting map, camera protocol, image subset, and optimization budget.
+The reference-aligned DL3DV pilot in Table~\ref{tab:teacher-pilot} holds a different starting map and course test subset fixed for two rounds of 700 updates. Unlike the streaming arrival map above, this $R_0$ map (23.62 dB) is already converged on the sparse real views, so real-only continuation plateaus at 23.57 dB while bidirectional Difix leads by 0.55 dB and lowers VGG LPIPS from 0.159 to 0.135. The image/video gate with ArtiFixer~\cite{delutio2026artifixer} helps some occluded pixels and reroutes some with a useful one-sided reference. The opposite causal ranking indicates that pseudo-view supervision is most effective once real-view geometry and appearance have converged, and otherwise competes with real-view fitting.
 
 \begin{table}[t]
 \centering
@@ -122,7 +122,16 @@ For additional scene coverage we release an archived 20-scene six-round study, i
 \end{figure*}
 
 \subsection{Replay, failure cases and limitations}
-In a short prefix replay, the smooth solver with temporal fallback stays below $10^{-5}$ on all three scenes. On longer prefixes, the largest matrix-element differences are $8.77\times10^{-6}$ for Waymo (105 frames after bootstrap), $1.41\times10^{-4}$ for DL3DV (155), and $1.66\times10^{-2}$ for KITTI (105). The portfolio of comparisons in Figure~\ref{fig:replay} shows that smooth refinement can remove much of the change induced by a hard inlier boundary. At longer horizons, registration can still select a different initial hypothesis, and an admitted pose can carry that difference into later geometry.
+Table~\ref{tab:replay} summarizes fallback counts and truncated-stream replay tolerances. In a short prefix replay, the smooth solver with temporal fallback stays below $10^{-5}$ on all three scenes. On longer prefixes, the largest matrix-element differences are $8.77\times10^{-6}$ for Waymo (105 frames after bootstrap), $1.41\times10^{-4}$ for DL3DV (155), and $1.66\times10^{-2}$ for KITTI (105). The portfolio of comparisons in Figure~\ref{fig:replay} shows that smooth refinement can remove much of the change induced by a hard inlier boundary. At longer horizons, registration can still select a different initial hypothesis, and an admitted pose can carry that difference into later geometry.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\caption{Tracking fallbacks and maximum pose-matrix element differences under short and extended truncated-stream replays.}
+\label{tab:replay}
+\input{tables/replay}
+\end{table}
 
 For KITTI the first large change occurs at a keyframe arrival. A motion-warm-start variant reduces the 105-frame maximum to 0.001006 and raises the final scene score to 16.03 dB. It falls just above the fixed 0.001 tolerance and remains a diagnostic. The final pose audit uses checksums of the saved trace and prior map revisions. This directly verifies which pose each completed run used for scoring. It does not require independent training runs to have bitwise-identical CUDA map states.
 
