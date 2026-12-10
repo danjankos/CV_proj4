@@ -1,0 +1,82 @@
+{
+  "trace": "f5160b4c4a63f5c06c79de4fee7c08c4940b3c2954eb6c067af7917e201ab18e",
+  "mapping": "8d0a2ec02af16970c74429c3615749b65afc10052c5a840db2bc2e5c9fb96093",
+  "train_size": [
+    256,
+    256
+  ],
+  "K_raster": [
+    [
+      204.04751133835617,
+      0.0,
+      128.5
+    ],
+    [
+      0.0,
+      204.08942211958524,
+      128.5
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "map": {
+    "sha256": "2a13724ac5a45bae93e658fd9e905c7593739a5879b85efdf3609eab23b99598"
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "steps": 3000,
+      "sparse": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270
+      ],
+      "pseudo": 9,
+      "fractions": [
+        0.5
+      ],
+      "map": {
+        "sha256": "4eb784e285c0be1b8d1fe5fbab53378a872901a8f324e8cae256f46df8e1b95a"
+      }
+    },
+    {
+      "round": 2,
+      "steps": 3000,
+      "sparse": [
+        0,
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270
+      ],
+      "pseudo": 27,
+      "fractions": [
+        0.25,
+        0.5,
+        0.75
+      ],
+      "map": {
+        "sha256": "2a13724ac5a45bae93e658fd9e905c7593739a5879b85efdf3609eab23b99598"
+      }
+    }
+  ],
+  "pose_steps": 0,
+  "base_sha": "2fb64e0fe774ac37aa09b05265d9dc8a4e8c99420d23ddd399e6761bd3d5735c",
+  "teacher_control": "difix",
+  "peak_reserved_mib": 4834.0
+}

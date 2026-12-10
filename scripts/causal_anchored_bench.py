@@ -373,13 +373,17 @@ def score(scene, arm, final=False):
           output["test_ate_in_keyframe_alignment"],flush=True)
 
 
-def refit(scene, arm, steps):
+def refit(scene, arm, steps, *, teacher_control=None):
     import importlib.util
     import torch
     from types import SimpleNamespace
 
     d,m,out,receipt,_,mapped = locked(scene,arm)
     assert receipt["available_frames"] == len(m["images"])
+    if teacher_control is not None:
+        assert teacher_control in ("difix", "real_only")
+        out = out.with_name(f"{arm}_teacher") / teacher_control
+        out.mkdir(parents=True)
     stage = out/"refit_runtime"
     stage.mkdir(exist_ok=True)
     gs = runtime(d,stage)
@@ -415,36 +419,58 @@ def refit(scene, arm, steps):
     assert refs == ids and not set(refs).intersection(m["eval_ids"])
     extent = max(camera_extent(list(views.values())),.01)
     torch.manual_seed(0)
-    teacher = helpers.Difix(torch_dtype=torch.float16)
+    teacher = None if teacher_control == "real_only" else helpers.Difix(torch_dtype=torch.float16)
     rounds = []
     for round_id,fractions in enumerate(((.5,),(.25,.5,.75)),1):
-        if round_id > 1:
-            teacher.pipe.to("cuda")
         pseudo = []
-        with torch.no_grad():
-            anchors = dict(zip(ids,render_views(g,[views[i].cam for i in ids])))
-            for a,b in zip(ids[:-1],ids[1:]):
-                neighbors = [(SimpleNamespace(**dict(vars(views[i]),K=geo)),anchors[i]) for i in (a,b)]
-                for t in fractions:
-                    pose = helpers.interp_pose(views[a].c2w,views[b].c2w,t)
-                    cam = gs.Cam(pose,raster,w,h)
-                    (render,) = render_views(g,[cam])
-                    fixed = helpers.restore(teacher,render,pose,geo,neighbors,t,True)
-                    conf,_,_ = helpers.reproj_conf(fixed,render["depth"],render["alpha"],pose,geo,neighbors)
-                    pseudo.append(View(f"synthetic_{a}_{b}_{t}",pose,raster,w,h,fixed.cpu(),conf=conf.cpu(),pseudo=True))
-        del anchors
-        teacher.pipe.to("cpu")
-        torch.cuda.empty_cache()
+        if teacher is not None:
+            if round_id > 1:
+                teacher.pipe.to("cuda")
+            with torch.no_grad():
+                anchors = dict(zip(ids,render_views(g,[views[i].cam for i in ids])))
+                for a,b in zip(ids[:-1],ids[1:]):
+                    neighbors = [(SimpleNamespace(**dict(vars(views[i]),K=geo)),anchors[i]) for i in (a,b)]
+                    for t in fractions:
+                        pose = helpers.interp_pose(views[a].c2w,views[b].c2w,t)
+                        cam = gs.Cam(pose,raster,w,h)
+                        (render,) = render_views(g,[cam])
+                        fixed = helpers.restore(teacher,render,pose,geo,neighbors,t,True)
+                        conf,_,_ = helpers.reproj_conf(fixed,render["depth"],render["alpha"],pose,geo,neighbors)
+                        if teacher_control == "difix" and round_id == 1 and a == ids[(len(ids)-2)//2]:
+                            preview = Image.new("RGB", (3*w,h))
+                            for column, pixels in enumerate((render["rgb"], fixed, conf.expand(3,-1,-1))):
+                                preview.paste(helpers.to_pil(pixels), (column*w,0))
+                            preview.save(out/"teacher_example.png")
+                            write(out/"teacher_example.json", dict(scene=scene,anchors=[a,b],fraction=t,
+                                  training_size=[w,h],round=round_id,base_sha=receipt["map"]["sha256"]))
+                        pseudo.append(View(f"synthetic_{a}_{b}_{t}",pose,raster,w,h,fixed.cpu(),conf=conf.cpu(),pseudo=True))
+            del anchors
+            teacher.pipe.to("cpu")
+            torch.cuda.empty_cache()
+        if teacher_control is not None:
+            torch.manual_seed(round_id)
         train(g,list(views.values()) + pseudo,steps,extent,real_ratio=.5,seed=round_id,densify=False,
               depth_weight=.1,dropout=.2,exposure=False,pose_lr=0,log=print)
         rounds.append(dict(round=round_id,steps=steps,sparse=ids,pseudo=len(pseudo),fractions=fractions))
+        if teacher_control is not None:
+            snapshot = out / f"r{round_id}.ply"
+            g.save_ply(str(snapshot))
+            rounds[-1]["map"] = dict(path=str(snapshot), sha256=sha(snapshot))
         del pseudo
         print(scene,arm,"refit round",round_id,"complete",flush=True)
-    assert receipt["trace"] == sha(out/"trace.jsonl") and receipt["map_history"] == sha(out/"mapping.json")
-    result = out/"difix_r2.ply"
-    g.save_ply(str(result))
+    locked_out = BENCH / scene / arm
+    assert receipt["trace"] == sha(locked_out/"trace.jsonl") and receipt["map_history"] == sha(locked_out/"mapping.json")
+    assert receipt["map"]["sha256"] == sha(receipt["map"]["path"])
+    if teacher_control is None:
+        result = out/"difix_r2.ply"
+        g.save_ply(str(result))
+        final_map = dict(path=str(result),sha256=sha(result))
+    else:
+        final_map = rounds[-1]["map"]
     write(out/"refit.json",dict(trace=receipt["trace"],mapping=receipt["map_history"],train_size=[w,h],
-          K_raster=raster.tolist(),map=dict(path=str(result),sha256=sha(result)),rounds=rounds,pose_steps=0))
+          K_raster=raster.tolist(),map=final_map,rounds=rounds,pose_steps=0,
+          base_sha=receipt["map"]["sha256"],teacher_control=teacher_control,
+          peak_reserved_mib=torch.cuda.max_memory_reserved()/1024**2))
 
 
 def prefix_check(scene, arm, stop):

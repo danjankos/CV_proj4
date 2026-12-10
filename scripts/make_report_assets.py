@@ -69,6 +69,27 @@ def tables():
                      current["methods"].get("temporal_lightglue_pnp",0),
                      f'{short["max_pose_element_diff"]:.2g}', f'{long["max_pose_element_diff"]:.2g}'))
     table("replay", ("Scene", "LG vel.", "Ours vel.", "Prev. PnP", "Short", "Long"), rows, "lrrrrr")
+    pilot = read("course/dl3dv_same_start_difix.json")
+    base = pilot["baseline"]["mean"]
+    rows = []
+    for branch, label in (("real_only", "Real only"), ("difix", "Bidirectional Difix"), ("three_state", "Image/video gate")):
+        r1, r2 = pilot["results"][branch]
+        m = r2["score"]["mean"]
+        rows.append((label, f'{base["psnr"]:.2f}', f'{r1["psnr"]:.2f}', f'{r2["psnr"]:.2f}',
+                     f'{m["ssim"]:.3f}', f'{m["lpips"]:.3f}'))
+    table("teacher_pilot", ("Supervision", "$R_0$", "$R_1$", "$R_2$", "SSIM", "VGG"), rows, "lrrrrr")
+    if (ROOT / "results/teacher_control/waymo_405841/scores.json").is_file():
+        rows = []
+        for scene in scene_order:
+            control = read(f"teacher_control/{scene}/scores.json")
+            real, generated = (control["branches"][arm] for arm in ("real_only", "difix"))
+            psnr = control["r0"]["metrics"]["psnr"]
+            diff = generated[1]["metrics"]["psnr"]-real[1]["metrics"]["psnr"]
+            perceptual = generated[1]["metrics"]["lpips_vgg"]-real[1]["metrics"]["lpips_vgg"]
+            scores = [f'{row["metrics"]["psnr"]:.2f}' for row in (real[0], generated[0], real[1], generated[1])]
+            rows.append((names[scene], len(control["test_ids"]), f'{psnr:.2f}', *scores, f'{diff:+.2f}', f'{perceptual:+.3f}'))
+        table("causal_teacher", ("Scene", "Test", "$R_0$", "Real $R_1$", "Difix $R_1$", "Real $R_2$", "Difix $R_2$",
+                                 r"$\Delta$ PSNR", r"$\Delta$ VGG"), rows, "lrrrrrrrr")
 
 
 def figures():

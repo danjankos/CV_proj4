@@ -10,7 +10,7 @@
 | Offline BA, principal-point replay and teacher pilot | Reference pose mapped from sparse anchors | Shared held-out course frames | Isolate a map, calibration or teacher effect. |
 | Historical 20-scene study | Reference initialization and 300 steps on the scored RGB | Run-specific held-out subset | Measure broader six-round trends under the archived pose protocol. |
 
-The causal streams contain 199 Waymo frames with 20 sparse observations, 300 DL3DV frames with 10 sparse observations, and 200 KITTI 07 color-camera-2 frames with 20 sparse observations. The course DL3DV slice contains 306 frames and 11 sparse observations. The causal table uses registered original evaluation sizes of 1920×1280, 256×256, and 1226×370, respectively. Tracking uses resized inputs and calibration derived at the new size. RE10K-1 is in the course and offline experiments.
+The causal streams contain 199 Waymo frames with 20 sparse observations, 300 DL3DV frames with 10 sparse observations, 200 KITTI 07 color-camera-2 frames with 20 sparse observations, and 279 RE10K frames with 10 sparse observations. The course DL3DV slice contains 306 frames and 11 sparse observations. Chronological scoring uses registered original evaluation sizes of 1920×1280, 256×256, 1226×370, and 256×256, respectively. Tracking uses resized inputs and calibration derived at the new size.
 
 ## Evidence in the report
 
@@ -27,6 +27,12 @@ At a frame's arrival, only the current and past observations are available for l
 The three-scene equal mean of the fixed smooth + previous-frame configuration is 18.46 dB, compared with 18.25 dB for the original LightGlue. The DL3DV temporal-only control is 14.58 dB. Its isolated improvement is 0.74 dB and it removes the 13 velocity-only test initializations. Smooth PnP with the fallback is 14.48 dB there and has better replay agreement. The KITTI motion-warm-start diagnostic scores 16.03 dB, although its 105-frame replay difference of 0.001006 is slightly above the registered 0.001 tolerance. The main comparative table uses the same smooth + previous-frame variant across all three scenes.
 
 The fixed-history BA and the tested confidence guard are ablations. The separate offline Waymo sparse BA preserves all input images, jointly adjusts their poses, and reconstructs in that new coordinate frame. A direct ranking against a literature number requires alignment on camera inputs, dataset splits, metrics and resolution.
+
+### Matched teacher comparison
+
+[Matched teacher records](../results/teacher_control/) extend the causal evaluation to all mandatory course scenes. The two branches start from an identical arrival-map checkpoint and use the same seal, 3,000 updates per round, fixed real camera geometry, and matching optimizer settings. The real-only branch samples sparse real images at every step. The Difix branch replaces half of the sampling probability with restored pseudo views. The scores include full per-frame PSNR, SSIM, VGG-LPIPS, and Alex-LPIPS for the shared Round 0 and both checkpoints from each branch. The Round 0 re-score matches the prior arrival scores exactly on all 738 scored views. The RE10K replay at cutoff index 95 gives a maximum pose-element difference of 0.0000241.
+
+At the second round, real-only averages 21.80 dB to Difix's 21.31 dB, with equal weight for each scene. Real-only leads in both PSNR and VGG-LPIPS on each scene. In the reference-aligned DL3DV pilot, Difix leads by 0.55 dB from a different starting map, test subset and 700-step schedule. Together the two studies show that the effect of generated supervision depends on the evaluation setting and fit.
 
 ### Experimental ablations
 

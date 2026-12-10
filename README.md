@@ -17,7 +17,7 @@ AIAA 3201 Project 4. The project compares dense Gaussian initialization, Full/Sp
 
 Table entries are PSNR in dB after the same two 3,000-step Difix rounds. At final scoring, camera pose optimization is zero steps. The longer KITTI prefix replay remains outside the project's 0.001 tolerance. The optional motion-warm-start experiment scores 16.03 dB on KITTI and has a 105-frame replay difference of 0.001006. It is an ablation.
 
-The report covers COLMAP, VGGT, and VGGT-Omega and includes course RE10K-1 in the dense, sparse and offline studies. The chronological three-scene table uses a different frame split. See [the experiment notes](docs/experiments.md).
+The report covers COLMAP, VGGT, and VGGT-Omega and includes the dense and Full/Sparse rendering comparisons. A separate same-start teacher study uses the three mandatory scenes, Waymo-405841, DL3DV-2 and RE10K-1. Both branches share the sealed cameras and run two equal 3,000-step fitting rounds. See [the experiment notes](docs/experiments.md) and [per-frame teacher results](results/teacher_control/).
 
 ## Run the causal pipeline
 

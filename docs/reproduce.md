@@ -82,6 +82,18 @@ Use separate run directories for fresh trials. The script verifies the loaded na
 
 The release entry points were exercised on the first 36 DL3DV-2 frames in a fresh run directory, using a preinstalled CUDA environment and existing model weights. The check covered manifest creation, Omega depth, tracking, arrival scoring, two 12-step Difix rounds and final scoring. This reduced run is a software check. The published tables use the full registered streams and 3,000 updates per round.
 
+### Same-start generation control
+
+Run manifest preparation, depth, bootstrap, tracking and arrival scoring with the `smooth_temporal` arm for Waymo-405841, DL3DV-2, and RE10K-1. Set `scene` to `waymo_405841`, `dl3dv_2`, or `re10k_1` and run the three independent entry points in this order:
+
+```bash
+python scripts/causal_teacher_control.py real_only "$scene"
+python scripts/causal_teacher_control.py difix "$scene"
+python scripts/causal_teacher_control.py score "$scene"
+```
+
+The two fits read the same sealed trace, prior map revisions, and Round 0 PLY. Each fit writes two checkpoints after 3,000 steps per round. The score stage verifies all Round 0 frame metrics against the prior arrival score, then evaluates every saved checkpoint at the original image size with zero pose updates. The run returns training and per-frame scoring receipts in the sibling `smooth_temporal_teacher` directory. As with the other causal records, independent training runs can introduce small CUDA numeric differences.
+
 ## Offline Waymo BA diagnostic
 
 The offline BA uses sparse training images jointly and can change past cameras. Use a fresh output directory and generated Omega cache. The camera stage reads only sparse RGB and known intrinsics. Its separate scoring stage compares the solution with reference cameras. A subsequent Gaussian fit can reuse the resulting cache through `part2_vggt_sparse.py --net_cache`.

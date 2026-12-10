@@ -45,7 +45,7 @@ def register(scene, native_search, exact_rgb):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("scene", choices=("waymo_405841","dl3dv_2","kitti_07_cam2"))
+    p.add_argument("scene", choices=("waymo_405841", "dl3dv_2", "kitti_07_cam2", "re10k_1"))
     p.add_argument("--native-search", type=Path, required=True)
     p.add_argument("--verify-reference-rgb", action="store_true")
     args = p.parse_args()

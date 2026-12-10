@@ -1,0 +1,94 @@
+[
+  {
+    "scene": "waymo_405841",
+    "frame": 95,
+    "trace": "31538f53ff6822709fe92b6ca9f3ba7ca135ce3cb089c4eb371455a2e2974914",
+    "eval_size": [
+      1920,
+      1280
+    ],
+    "panels": {
+      "r0": {
+        "psnr": 21.192045211791992,
+        "map_sha": "c2481b87de281044bc8e75474b3a88d4f3d7fc450ae1836bf5a326ecf5145fa2"
+      },
+      "real_only": {
+        "psnr": 23.557405471801758,
+        "map_sha": "72ea3241dda2d72adc9f93bb3ac94a5a4305774ed70f73dbe7a2624d1a9d898a"
+      },
+      "difix": {
+        "psnr": 23.437211990356445,
+        "map_sha": "da308e2bbbf9cb56d550cedc79b92ade03cc675e76fdaa292f8cc0f6eb88acc8"
+      }
+    }
+  },
+  {
+    "scene": "dl3dv_2",
+    "frame": 195,
+    "trace": "f5160b4c4a63f5c06c79de4fee7c08c4940b3c2954eb6c067af7917e201ab18e",
+    "eval_size": [
+      256,
+      256
+    ],
+    "panels": {
+      "r0": {
+        "psnr": 8.712949752807617,
+        "map_sha": "2fb64e0fe774ac37aa09b05265d9dc8a4e8c99420d23ddd399e6761bd3d5735c"
+      },
+      "real_only": {
+        "psnr": 9.512530326843262,
+        "map_sha": "6bb789eef3e85c9d4042c5d2e9e9f4e1841afc9c1749cd88ffcd806bbcc43469"
+      },
+      "difix": {
+        "psnr": 9.458012580871582,
+        "map_sha": "2a13724ac5a45bae93e658fd9e905c7593739a5879b85efdf3609eab23b99598"
+      }
+    }
+  },
+  {
+    "scene": "dl3dv_2",
+    "frame": 225,
+    "trace": "f5160b4c4a63f5c06c79de4fee7c08c4940b3c2954eb6c067af7917e201ab18e",
+    "eval_size": [
+      256,
+      256
+    ],
+    "panels": {
+      "r0": {
+        "psnr": 11.897089004516602,
+        "map_sha": "2fb64e0fe774ac37aa09b05265d9dc8a4e8c99420d23ddd399e6761bd3d5735c"
+      },
+      "real_only": {
+        "psnr": 12.784276008605957,
+        "map_sha": "6bb789eef3e85c9d4042c5d2e9e9f4e1841afc9c1749cd88ffcd806bbcc43469"
+      },
+      "difix": {
+        "psnr": 12.86056137084961,
+        "map_sha": "2a13724ac5a45bae93e658fd9e905c7593739a5879b85efdf3609eab23b99598"
+      }
+    }
+  },
+  {
+    "scene": "re10k_1",
+    "frame": 135,
+    "trace": "23adb3373fc063ac570b661b796f5bc91b21d181466cef9b08268772b8f92036",
+    "eval_size": [
+      256,
+      256
+    ],
+    "panels": {
+      "r0": {
+        "psnr": 17.77330780029297,
+        "map_sha": "abb482ef0a134529477d220decfc628db2c43f8dce5217be81c806197c852892"
+      },
+      "real_only": {
+        "psnr": 27.35786247253418,
+        "map_sha": "55f322bc7f87f0dc89b2234415e1240beb370c5702c8083c200a0a9bffe31fd4"
+      },
+      "difix": {
+        "psnr": 26.67281150817871,
+        "map_sha": "6dddbe61f25f165feca971d5c0120f22c11d6414f4692d9f0545c427736f8b32"
+      }
+    }
+  }
+]

@@ -7,6 +7,8 @@ Our primary experiment is a chronological reconstruction. Given frame $i$, we es
 
 Two simple changes improve this pipeline in our three-scene study. LightGlue supplies correspondences to earlier images, and a smooth reprojection loss reduces the effect of crossing a hard inlier boundary during pose refinement. A previous-frame fallback reduces failure when the current frame has moved far from the last sparse observation. We evaluate them independently, compare them with a causal fixed-anchor bundle-adjustment variant, and measure whether rerunning truncated streams yields the same early trajectories to a specified tolerance. The image results improve on average, with a particularly useful effect on the wide-baseline scene. We also document the cases where better pose coverage does not translate into better images.
 
+To isolate the choice of supervision, we also compare generated views and real-only fitting on identical starting maps and sealed cameras across all three course scenes. The experiment evaluates both branches at each round and separates gains from a longer optimization schedule from gains caused by changing the training observations.
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.96\textwidth]{figures/causal_pipeline.pdf}

@@ -1,0 +1,14 @@
+{
+  "scene": "re10k_1",
+  "anchors": [
+    120,
+    150
+  ],
+  "fraction": 0.5,
+  "training_size": [
+    256,
+    256
+  ],
+  "round": 1,
+  "base_sha": "abb482ef0a134529477d220decfc628db2c43f8dce5217be81c806197c852892"
+}

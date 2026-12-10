@@ -1,0 +1,194 @@
+[
+  {
+    "scene": "waymo_405841",
+    "frame": 105,
+    "dense": {
+      "colmap": {
+        "psnr": 28.87169075012207,
+        "image_sha256": "0f56d08200513515dcf4e563ac92d6607e8a7cf010bca80659a0f46a81edd7ca",
+        "size": [
+          960,
+          640
+        ]
+      },
+      "vggt": {
+        "psnr": 22.51873779296875,
+        "image_sha256": "62670ec3979e25d185c79835a07bcbc1959e47d654241677f0f2b2b5dccd5bf4",
+        "size": [
+          960,
+          640
+        ]
+      },
+      "vggt_omega": {
+        "psnr": 24.04367446899414,
+        "image_sha256": "6106d5ff45a35bda423e8abf4572704c9d8b5fe1ead06263ca6765546bbd7b32",
+        "size": [
+          960,
+          640
+        ]
+      }
+    },
+    "s3po": {
+      "full": {
+        "score": {
+          "frame": 105,
+          "psnr_noTTO": 17.12771224975586,
+          "ssim_noTTO": 0.5981137752532959,
+          "lpips_noTTO": 0.4518473744392395,
+          "psnr": 26.382333755493164,
+          "ssim": 0.8256112933158875,
+          "lpips": 0.3274801969528198
+        },
+        "image_sha256": "b461f81fae1e7dfe4e25ae859dfb4d7623db09ae348162f1fdd833b1a671ce35",
+        "size": [
+          960,
+          640
+        ]
+      },
+      "sparse": {
+        "score": {
+          "frame": 105,
+          "psnr_noTTO": 15.157268524169922,
+          "ssim_noTTO": 0.5237650871276855,
+          "lpips_noTTO": 0.5203742980957031,
+          "psnr": 18.249948501586914,
+          "ssim": 0.644446849822998,
+          "lpips": 0.44522184133529663
+        },
+        "image_sha256": "96869ac10e59180ae437b1cedf48c6a7523b0e1f5e69b2ace760d6059952c3ec",
+        "size": [
+          960,
+          640
+        ]
+      }
+    }
+  },
+  {
+    "scene": "dl3dv_2",
+    "frame": 165,
+    "dense": {
+      "colmap": {
+        "psnr": 32.34244918823242,
+        "image_sha256": "0124e1a0ee2a152ff50af92c21b988c5ad5348788aab7747b6c98e2418aa8b42",
+        "size": [
+          256,
+          256
+        ]
+      },
+      "vggt": {
+        "psnr": 23.331836700439453,
+        "image_sha256": "e4ce4d398e8e4b0f05ae322792e1862f0c8ac0b012191257380a6dc0391e8fad",
+        "size": [
+          256,
+          256
+        ]
+      },
+      "vggt_omega": {
+        "psnr": 32.15422821044922,
+        "image_sha256": "fd1d3a16de941de4b892c370d44995319770e93e161694d24a1819945bbeb79b",
+        "size": [
+          256,
+          256
+        ]
+      }
+    },
+    "s3po": {
+      "full": {
+        "score": {
+          "frame": 165,
+          "psnr_noTTO": 23.863174438476562,
+          "ssim_noTTO": 0.7768117785453796,
+          "lpips_noTTO": 0.21702413260936737,
+          "psnr": 28.047199249267578,
+          "ssim": 0.8772444128990173,
+          "lpips": 0.19446848332881927
+        },
+        "image_sha256": "2f100bba070f0d1b959f2774c20f6b4ac48e2f00ad9ea691aac76b7a0b98c577",
+        "size": [
+          256,
+          256
+        ]
+      },
+      "sparse": {
+        "score": {
+          "frame": 165,
+          "psnr_noTTO": 13.126089096069336,
+          "ssim_noTTO": 0.33737045526504517,
+          "lpips_noTTO": 0.4734753966331482,
+          "psnr": 18.73040199279785,
+          "ssim": 0.6156689524650574,
+          "lpips": 0.336004376411438
+        },
+        "image_sha256": "8ee4366071af1d1f9ae674b840bfcd9688aa0df340bfbb0f2dd8113834ef1f92",
+        "size": [
+          256,
+          256
+        ]
+      }
+    }
+  },
+  {
+    "scene": "re10k_1",
+    "frame": 135,
+    "dense": {
+      "colmap": {
+        "psnr": 35.52058410644531,
+        "image_sha256": "4901765dcd105e0b0ccc55daa73e814d81cb4ecb69036700aed270c98ee51ac2",
+        "size": [
+          256,
+          256
+        ]
+      },
+      "vggt": {
+        "psnr": 25.484798431396484,
+        "image_sha256": "ca10c141e8d7e5de223c8b41ccd387228781a1d87a59a55a77eeb95e8b27f65d",
+        "size": [
+          256,
+          256
+        ]
+      },
+      "vggt_omega": {
+        "psnr": 32.54873275756836,
+        "image_sha256": "ef528846151195f200ecb0e9e11d2817d516212fc27184d35ee84e7e9e894d4f",
+        "size": [
+          256,
+          256
+        ]
+      }
+    },
+    "s3po": {
+      "full": {
+        "score": {
+          "frame": 135,
+          "psnr_noTTO": 28.88174057006836,
+          "ssim_noTTO": 0.9536311030387878,
+          "lpips_noTTO": 0.041605621576309204,
+          "psnr": 30.94788360595703,
+          "ssim": 0.9654203653335571,
+          "lpips": 0.03923641890287399
+        },
+        "image_sha256": "b50ef0e7f6c27d81a4752fb656657fca95a987e7ae2272633b79690800553ef7",
+        "size": [
+          256,
+          256
+        ]
+      },
+      "sparse": {
+        "score": {
+          "frame": 135,
+          "psnr_noTTO": 24.377058029174805,
+          "ssim_noTTO": 0.894683837890625,
+          "lpips_noTTO": 0.06638845801353455,
+          "psnr": 28.41080665588379,
+          "ssim": 0.9422938227653503,
+          "lpips": 0.0571223609149456
+        },
+        "image_sha256": "6284d36c1c5c9e1fe1a6df5c4000d50a92ea371dff40f4b2933ae69b510a09c0",
+        "size": [
+          256,
+          256
+        ]
+      }
+    }
+  }
+]
